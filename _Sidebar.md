@@ -1,4 +1,4 @@
-- [Home board](./home)
+- [Wiki](./home)
 - RINEX Data
   - [Data Providers and Earth Data CDDIS Portal](./data-providers)
   - [Master your data](./rinex-data)
