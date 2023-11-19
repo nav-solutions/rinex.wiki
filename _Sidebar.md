@@ -2,7 +2,9 @@
 - RINEX Data
   - [Data Providers and Earth Data CDDIS Portal](./data-providers)
   - [Master your data](./rinex-data)
-- [Getting Started: Build the apps](./build-the-apps)
+- Getting Started
+  - [Build the apps](./build-the-apps)
+  - [Define your workspace](./workspace)
 - Basic Workflow
   - [Load your data](./file-loading)
   - Data Identification
