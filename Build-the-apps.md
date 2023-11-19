@@ -36,14 +36,6 @@ export PATH=${PATH}:${PWD}/target/release
 At this point, when we say `rinex-cli` in the tutorials to follow, the binaries we just built is expected to be called.  
 You can try it to test your setup.
 
-## Workspace
-
-Now that you have our applications at your disposal, all we need to define is a `Workspace`.    
-
-The Workspace is where all our solutions and output products are to be genereated.  
-By default, the Workspace is set to `rinex-cli/workspace`, which is where the products will be generated
-if you don't follow this step. Our tools will always let you know where the output products where generated, so 
-
 ## Third party applications
 
 Some examples may involve other applications (binaries) that are external to this repo. 
