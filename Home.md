@@ -7,7 +7,7 @@ This serie focuses on applications and not the libraries themselves.
 
 # Relevant topics
 
-Topics we will discuss involve
+Topics we will discuss
 
 * GNSS and its typical applications 🛰️ 
 * Navigation 🧭 
