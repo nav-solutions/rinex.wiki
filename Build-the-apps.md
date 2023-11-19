@@ -27,6 +27,9 @@ cd rinex
 cargo build --all-features -r
 ```
 
+It is important to build your binaries with the `release` (`-r`) flag.  
+We will only host _released_ binaries also.
+
 To summon our applications more easily, we put them into the systems `$PATH` on Linux and Mac with: 
 
 ```bash
