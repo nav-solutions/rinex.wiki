@@ -15,7 +15,12 @@ Thefore you can apply anything that is explained with respect to real Navigation
 - `-f` accepts a single (local) file
 - `-d` accepts a local directory that may contain subfolders with a maximal depth of 5
 
-Both `-f` and `-d` can be used any amount of times. This should let you load everything you need easily.
+Both `-f` and `-d` can be used any amount of times. This should let you load everything you need easily.  
+
+## File naming conventions
+
+Note that all our applications accept files that do no follow standard naming conventions.  
+We may propose interface that will help you generate data that follow naming conventions.
 
 ## Examples
 
