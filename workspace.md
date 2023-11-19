@@ -8,3 +8,4 @@ In `RINEXCLI` and `RNXCGGTTS`, we use the `-w` option to define a custom workspa
 
 `-w` is optional, if you do not define a workspace of your own, your products will end up in `rinex-cli/workspace`.
 
+
