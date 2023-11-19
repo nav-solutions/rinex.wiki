@@ -1,4 +1,4 @@
-Welcome to the RINEX Wiki 
+Welcome to the RINEX Wiki 👋 
 
 This is a serie of tutorials where we demonstrate how to use this toolkit in _real world_ applications.  
 This serie focuses on applications and not the libraries themselves.
