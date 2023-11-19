@@ -5,6 +5,7 @@
 - Getting Started
   - [Build the apps](./build-the-apps)
   - [Define your workspace](./workspace)
+  - [Output products: RINEXCLI](./rinexcli-output)
 - Basic Workflow
   - [Load your data](./file-loading)
   - Data Identification
