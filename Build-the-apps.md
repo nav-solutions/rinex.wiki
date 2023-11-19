@@ -1,4 +1,4 @@
-# Getting started
+# Getting started : build the applications 🔨 
 
 This Wiki tutorial expects you to have our latest binaries at your disposal.  
 
