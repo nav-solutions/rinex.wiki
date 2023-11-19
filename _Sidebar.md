@@ -20,5 +20,8 @@
   - [File splitting](./file-split)
 - [File Quality Check (QC)](./qc)
 - [RINEXCLI for TEQC'ies](./teqc)
+- [Preprocessing toolkit](./preprocessing)
+  - [Data filtering](./preprocessing/filtering.md)
+  - [Record decimation](./preprocessing/decimation.md)
 - [Precise Positioning with RINEXCLI](./positioning)
   - [SPP](./spp)
