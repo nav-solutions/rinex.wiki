@@ -14,7 +14,7 @@
   - Data Identification
     - [Observation Data ID](./observation-identification)
     - [Meteo Data ID](./meteo-identification)
-  - [CRNX2RNX usage and application](./crnx2rnx)
+  - [CRNX2RNX usage and application](./crx2rnx)
 - RINEXCLI basics
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
