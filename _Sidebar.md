@@ -5,6 +5,7 @@
 - Getting Started
   - [Build the apps](./build-the-apps)
   - [Define your workspace](./workspace)
+  - [Take advantage of the rust logger](./logs)
   - Output products 
     - [RINEXCLI](./rinexcli-output)
     - [RNX2CGGTTS](./RNX2CGGTTS-output)
@@ -18,7 +19,11 @@
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
   - [File splitting](./file-split)
-- [File Quality Check (QC)](./qc)
+- RINEX data analysis
+  - [Record analysis: the RINEXCLI default mode](./record-analysis)
+  - [File Quality Check (QC)](./qc)
+  - [Application to ESBCDNK 2020/177](./esbcdnk-analysis)
+  - [ESBCDNK 2020/177 QC](./esbcdnk-qc)
 - [RINEXCLI for TEQC'ies](./teqc)
 - [Preprocessing toolkit](./preprocessing)
   - [Data filtering](./preprocessing/filtering.md)

@@ -22,6 +22,15 @@ Both `-f` and `-d` can be used any amount of times. This should let you load eve
 Note that all our applications accept files that do no follow standard naming conventions.  
 We may propose interface that will help you generate data that follow naming conventions.
 
+## File compression
+
+`rinex-cli`:
+
+- supports native CRINEX decompression: you can load compressed Observation RINEX directly
+- supports native GZ decompression but your file names must be terminated by `.gz` so we can determine the GZ decompression is required
+- supports native CRNX compression (when generating data)
+- does not support native GZ compression yet (when generating data)
+
 ## Examples
 
 When identifying your RINEX data, it is sometimes easier to do it one file at a time.  

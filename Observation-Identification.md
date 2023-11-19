@@ -1,7 +1,7 @@
 Observation Data Identification
 ===============================
 
-RINEXCLI `-i` and related options demonstrations.
+RINEXCLI `-i` and related options demonstrations.  
 
 When using Observation Data, you most likely want to know if your data is compatible with a Position solving strategy and what
 Position solutions (PVT) you can expect. Typically:

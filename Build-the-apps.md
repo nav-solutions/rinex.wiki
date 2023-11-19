@@ -2,8 +2,9 @@
 
 This Wiki tutorial expects you to have our latest binaries at your disposal.  
 
-Once our auto builder is back and running, you can directly download our binaries from the latest Release portal here on Github.  
-The following examples expects the applications to be accessible and located in your $PATH.
+Once our auto builder is back and running, you can directly download our binaries from the latest Release portal
+[here on Github](https://github.com/gwbres/rinex/releases).  
+The following examples expect the applications to be accessible and located in your $PATH.
 
 ## Build workflow 🔨 
 
@@ -37,7 +38,12 @@ export PATH=${PATH}:${PWD}/target/release
 ```
 
 At this point, when we say `rinex-cli` in the tutorials to follow, the binaries we just built is expected to be called.  
-You can try it to test your setup.
+
+Verify your setup with:
+
+```bash
+rinex-cli -h
+```
 
 ## Third party applications
 
@@ -47,6 +53,3 @@ Some examples may involve other applications (binaries) that are external to thi
 
 The [CGGTTS tools](https://github.com/gwbres/cggtts) are developed and maintained by Guillaume W. Bres and hosted on Github.  
 Some of the following tutorials require the `cggtts-cli` application to be accessible within the `$PATH`: follow the previous process and apply it to that repository. 
-
-
-
