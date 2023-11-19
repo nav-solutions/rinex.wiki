@@ -5,8 +5,9 @@
 - Getting Started
   - [Build the apps](./build-the-apps)
   - [Define your workspace](./workspace)
-  - [Output products: RINEXCLI](./rinexcli-output)
-  - [Output products: RNX2CGGTTS](./RNX2CGGTTS-output)
+  - Output products 
+    - [RINEXCLI](./rinexcli-output)
+    - [RNX2CGGTTS](./RNX2CGGTTS-output)
 - Basic Workflow
   - [Load your data](./file-loading)
   - Data Identification
