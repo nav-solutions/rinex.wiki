@@ -1,0 +1,4 @@
+- [Home board](./home)
+- [Data Providers and Earth Data CDDIS Portal](./data-providers)
+- Getting Started
+  - [Build the apps](./build-the-apps)
