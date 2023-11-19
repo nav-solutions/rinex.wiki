@@ -13,3 +13,5 @@
     - [Observation Data ID](./observation-identification)
     - [Meteo Data ID](./meteo-identification)
   - [CRNX2RNX usage and application](./crnx2rnx)
+- [TEQC like operations](./teqc)
+  - [Migrating from TEQC](./teqc-migration)
