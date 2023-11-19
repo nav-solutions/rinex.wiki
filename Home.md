@@ -2,10 +2,12 @@ Welcome to the RINEX Wiki 👋
 
 # Wiki serie
 
-This is a serie of tutorials to help getting started with our applications.  
+This is a serie of tutorials to help you get started with our applications.  
 We'll use _real world_ applications to demonstrate the capabilities of our toolkit.  
-This serie focuses on applications and not the libraries themselves.  
-If you're a developer, the online API are at your disposal.  
+
+This serie focuses on applications and not the libraries themselves: 
+if you're a developer, the online API are at your disposal.  
+
 If you encounter any troubles reproducing one of the examples
 
 - feel free to open an issue
