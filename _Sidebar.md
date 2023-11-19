@@ -1,4 +1,7 @@
 - [Home board](./home)
-- [Data Providers and Earth Data CDDIS Portal](./data-providers)
+- RINEX Data
+  - [Data Providers and Earth Data CDDIS Portal](./data-providers)
+  - [The need to master your data](./rinex-data)
 - Getting Started
   - [Build the apps](./build-the-apps)
+- Typical Workflow
