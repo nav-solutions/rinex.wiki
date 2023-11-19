@@ -16,7 +16,7 @@ All supported preprocessing operations can either apply to the entire context or
 
 The interface will allow you to design and perform several different operations
 
-- [Data filtering](./preprocessing/filtering)
-- [Data smoothing](./preprocessing/smoothing.md)
-- [Record decimation (subsampling)](./preprocessing/decimation.md)
-- [Hatch filter: special code preprocessing](./preprocessing/hatch.md)
+- [Data filtering](./prepro-filtering)
+- [Data smoothing](./preproc-smoothing.md)
+- [Record decimation (subsampling)](./preproc-decimation.md)
+- [Hatch filter: special code preprocessing](./preproc-hatch.md)
