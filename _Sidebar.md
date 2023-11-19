@@ -4,7 +4,7 @@
   - [Master your data](./rinex-data)
 - [Getting Started: Build the apps](./build-the-apps)
 - Basic Workflow
-  - [Load your data](./rinexcli-load)
+  - [Load your data](./file-loading)
   - Data Identification
     - [Observation Data ID](./observation-identification)
     - [Meteo Data ID](./meteo-identification)
