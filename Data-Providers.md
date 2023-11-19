@@ -1,7 +1,7 @@
 # Tutorial series
 
-Note that our tutorial series uses _open_ data that we either host in this repo, or that can be downloaded easily.
-That means you can reproduce any of our examples easily.
+Note that this tutorial serie uses _open_ data that we either host in this repo, or that can you can download easily.   
+In this condition, it should be easy to reproduce any of the following applications.
 
 # Data Source
 
