@@ -45,6 +45,14 @@ Verify your setup with:
 rinex-cli -h
 ```
 
+All our apps accept the `-h` help menu, or will print their help menu when no flag is passed.
+
+## List of apps
+
+- `rinex-cli` the RINEX post processing tool
+- `rnx2cggtts` RINEX context to CGGTTS formatter
+- `crx2rnx` Compressed Observation RINEX to Observation RINEX converter
+
 ## Third party applications
 
 Some examples may involve other applications (binaries) that are external to this repo. 
