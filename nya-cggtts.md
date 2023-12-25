@@ -1,7 +1,15 @@
 Precise Positioning and Clock comparison
 ========================================
 
-In this tutorial, we will work from the context of two stations: `NYA100` and `NYA200` both located in northern Norway.  
+This tutorial demonstrate how CGGTTS allows the comparison of remote clocks easily.  
+A CGGTTS solution is simply a PVT solution formatted differently.  
+So basically you will need to gather the same data as PVT solution solving, the same configuration and the same constraints will apply.
+
+In this example, we use data from stations NYA100 and NYA200 from NASA CDDIS.  
+The clocks are located in Spitzberg, northern Norway:
+
+<img src="./plots/nya_maps.png" alt="" width="200"/>
+<img src="./plots/nya_zoom_in.png" alt="" width="200"/>
 
 We will use `RINEXCLI` to resolve the PVT solutions and visualize the location of both receivers.
 
