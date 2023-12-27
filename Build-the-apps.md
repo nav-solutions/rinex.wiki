@@ -2,9 +2,11 @@
 
 This Wiki tutorial expects you to have our latest binaries at your disposal.  
 
-Once our auto builder is back and running, you can directly download our binaries from the latest Release portal
-[here on Github](https://github.com/gwbres/rinex/releases).  
-The following examples expect the applications to be accessible and located in your $PATH.
+Our latest release shipped the applications for standard 64 bit Desktop architecture.  
+You can directly download them from
+[the github release portal](https://github.com/gwbres/rinex/releases).  
+
+This tutorial serie expects to have these binaries located within your system PATH.
 
 ## Build workflow 🔨 
 
@@ -28,8 +30,7 @@ cd rinex
 cargo build --all-features -r
 ```
 
-It is important to build your binaries with the `release` (`-r`) flag.  
-We will only host _released_ binaries also.
+It is important to build your binaries with the `--release` (`-r`) flag.
 
 To summon our applications more easily, we put them into the systems `$PATH` on Linux and Mac with: 
 
@@ -45,14 +46,13 @@ Verify your setup with:
 rinex-cli -h
 ```
 
-All our apps accept the `-h` help menu, or will print their help menu when no flag is passed.
+All our apps accept the `-h` help menu, or will print their help menu when no flag is passed.  
+Apps that have subcommand like `rinex-cli` also accept the `-h` option for in depth information, for example: 
 
-## List of apps
-
-- `rinex-cli` the RINEX post processing tool
-- `rnx2cggtts` RINEX context to CGGTTS formatter
-- `crx2rnx` Compressed Observation RINEX to Observation RINEX converter
-
+```bash
+rinex-cli -h  # general help
+rinex-cli -i -h # identification opmode help
+```
 ## Third party applications
 
 Some examples may involve other applications (binaries) that are external to this repo. 
