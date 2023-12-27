@@ -3,9 +3,10 @@ Define your workspace 📈
 
 Now that you have our applications at your disposal, you want to define your `Workspace`. 
 
-The Workspace is where all output products are to be genereated.  
-In `RINEXCLI` and `RNXCGGTTS`, we use the `-w` option to define a custom workspace location. 
+The Workspace is where all output products are to be genereated.   
 
-`-w` is optional, if you do not define a workspace of your own, your products will end up in `rinex-cli/workspace`.
-
-
+All our apps use either 
+* the `RINEX_WORKSPACE` environment variable. This one is prefered.
+If you're familiar with ENV variables, simply define your workspace this way.
+* the `--workspace (-w)` flag to define a workspace location for this session
+* If none of those were provided, we will attempt at creating a local `WORKSPACE` folder.

@@ -43,7 +43,7 @@ At this point, when we say `rinex-cli` in the tutorials to follow, the binaries 
 Verify your setup with:
 
 ```bash
-rinex-cli -h
+rinex-cli -V
 ```
 
 All our apps accept the `-h` help menu, or will print their help menu when no flag is passed.  
