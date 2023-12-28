@@ -1,19 +1,20 @@
-# RINEXCLI
+File Loading interface
+======================
 
-With `RINEXCLI` we are interested in loading either very simple or advanced contexts.  
-A very simple context is one unique type of RINEX, probably from a single provider.  
-When loading advanced context, we're interested in solving Navigation solutions. 
+With `RINEX-Cli`, we support both simplistic and advanced operations.  
+As probably already mentioned, a single RINEX is not enough for the most advanced applications.  
+Therefore, this application supports several means to stack RINEX files to build a coherent context.   
+Only such context we will then process.
 
-# RNX2CGGTTS
+## Command line interface
 
-`RNX2CGGTTS` shares the same interface as `RINEXCLI`.  
-RNX2CGGTTS is simply another way to format the Navigation solutions.  
-Thefore you can apply anything that is explained with respect to real Navigation applications in RINEXCLI, to the RNX2CGGTTS application.
+The tools support either
 
-## File loading
+- `-f` to load a single file. File has to be locally accessible.
+- `-d` to load a local directory.
 
-- `-f` accepts a single (local) file
-- `-d` accepts a local directory that may contain subfolders with a maximal depth of 5
+When recursively searching a directory, we will use by default a maximal depth of 5.  
+This can be increased with`--depth` if need be.
 
 Both `-f` and `-d` can be used any amount of times. This should let you load everything you need easily.  
 
@@ -24,66 +25,65 @@ We may propose interface that will help you generate data that follow naming con
 
 ## File compression
 
-`rinex-cli`:
+Our tools support CRINEX natively: you can load compressed Observation RINEX files directly.  
+For us, it's almost like you loaded readable Observation RINEX.  
 
-- supports native CRINEX decompression: you can load compressed Observation RINEX directly
-- supports native GZ decompression but your file names must be terminated by `.gz` so we can determine the GZ decompression is required
-- supports native CRNX compression (when generating data)
-- does not support native GZ compression yet (when generating data)
+We also support Gzip compressed files but they must be terminated by `.gz` so we can determine
+the Gzip decompression algorithm needs to be applied.
 
 ## Examples
 
-When identifying your RINEX data, it is sometimes easier to do it one file at a time.  
+When identifying RINEX data, it is sometimes easier to do it one file at a time.  
 In this case `-f` with a single file is how you do it:
 
 ```bash 
-rinex-cli -i -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
+rinex-cli -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz -i -a
 ```
 
-When we have state of the art contexts, we can unlock advanced applications with only a couple of files.  
-In this tight yet advanced example, we stack good quality Observation, Navigation and one SP3 file
-and we're already compatible with PPP (centimetric) positioning:
+When we stack state of the art data like these, we can access fairly advance operations rapidly.  
+In this example, we have context that is compatible with metric positioning:
 
 ```bash 
-rinex-cli -i \
+rinex-cli \
   -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
   -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-  -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz
+  -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
+  -i -a
 ```
 
 ## Special care when loading Observation Data :warning:
 
-All Observation data that your pool contains should come from a single data provider (a single receiver).   
-Our current interface does not have the ability to describe two different receivers (2D contexts).  
-Having observations from two different receivers is not compatible with the physics we implement in RINEXCLI.  
+`RINEX-Cli` does not really do differential processing yet.  
+That means, when dealing with Observation RINEX (GNSS signal sampling), the
+data should come from a unique GNSS receiver. That is uterly important, especially
+in positioning opmode.
 
-We recommend loading your Observation data with `-f` (individually).  
-The other option (for example when spanning more than 24h of data), is to have one folder that contains data from the same station, that you can
-then load with `-d`.
+It is not clear yet if `RINEX-Cli` will provide differential operations in the future.
+
+Easy rule of thumbs to garantee to respect this point:
+
+- either always load your observation files with `-f` individually
+- always put your observations in dedicated folder (`-d`)
 
 ## Directory and recursive loading
 
-`-d` is most convenient when trying to overlap your RINEX Observations with Navigation, Meteo sensors and IONEX.  
-Being recursive, it is most likely compatible with well organized folders. 
+`-d` is most convenient when trying to overlap your RINEX Observations with Navigation, Meteo sensors or other datasets.
 
+Being recursive, it is most likely compatible with well organized folders.  
 In this example, we overlap lazily one file 2023(DOY=254) with an entire set we downloaded from CDDIS
 
 ```bash 
 rinex-cli -i \
   -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
   -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-  -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz
+  -d TODO
 ```
-
-If we look closer, the Navigation files were sorted by Constellation, yet it is still compatible with `-d` because
-it will browse recursively up to 5 subfolders.
 
 ## Process more than 24h of data
 
 All our post processing apps accepts any amount of files. 
-This means you can load more than 24 hours of data from a given data provider.  
-In otherwords, you can post process more than 24 hours of data.  
-In theory, we have no limitations on that.
+This means you can load more than 24 hours of data from a given data provider or receiver.  
+There is not theoretical limitation to the amount of data you can load in a single session.
 
 ## Position solving use case
 
