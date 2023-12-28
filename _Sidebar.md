@@ -17,7 +17,8 @@
     - [Meteo Data ID](./meteo-identification)
     - [BRDC Navigation Data ID](./Navigation-Identification)
   - Data Quality Check (QC)
-    - [QC basics](./Quality-Check)
+    - [QC and migrating from TEQC](./Quality-Check)
+    - [QC examples](./Quality-Check-Examples)
     - [QC prior PPP on high quality data](./Quality-Check-PPP)
 - RINEXCLI basics
   - [Time binning](./time-binning)
