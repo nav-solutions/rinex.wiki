@@ -96,6 +96,6 @@ The geodetic marker means this reference station
 ## Next steps
 
 For more indepth identification, prior advanced operations is either
-* [generating the Quality Check report](qc.md) with `-Q`, is the only option
+* [generating the Quality Check report](./Quality-Check) with `-Q`, is the only option
 for thorough signal quality investigation
 * [taking advantage of our graphs](graphs.md) for data inspection and visualization
