@@ -11,10 +11,10 @@
     - [RNX2CGGTTS](./RNX2CGGTTS-output)
 - Basic Workflow
   - [Load your data](./file-loading)
+  - [CRNX2RNX usage and application](./crx2rnx)
   - Data Identification
     - [Observation Data ID](./observation-identification)
     - [Meteo Data ID](./meteo-identification)
-  - [CRNX2RNX usage and application](./crx2rnx)
 - RINEXCLI basics
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
