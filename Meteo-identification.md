@@ -54,3 +54,7 @@ The sampling of 6 observations per hour is strictly steady, no gaps were detecte
 We only have three types of observations: Temperature, Pressure and Moisture.
 Some information about the sensors are given. The altitude above sea level of the sensor is given.
 This is interesting to know for atmospheric models.
+
+## Next steps
+
+TODO
