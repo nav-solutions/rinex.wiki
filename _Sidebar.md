@@ -11,7 +11,9 @@
     - [RNX2CGGTTS](./RNX2CGGTTS-output)
 - Basic Workflow
   - [Load your data](./file-loading)
-  - [CRNX2RNX usage and application](./crx2rnx)
+  - [CRINEX: the RINEX compression algorithm](./Crinex)
+    - [CRNX2RNX usage and application](./crx2rnx)
+    - [RNX2CRNX usage and application](./rnx2crnx)
   - Data Identification
     - [Observation Data ID](./observation-identification)
     - [Meteo Data ID](./meteo-identification)
