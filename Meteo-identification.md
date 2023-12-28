@@ -11,16 +11,46 @@ When identification meteo data, you want to know:
 - ideally: what sensors were in use
 - ideally: the location of the sensors
 
-The presence of data gaps in Observations will most likely inhibit further operations in those time frames.
+## Requirements
+
+ * `rinex-cli` (latest)
+ * local git repo
+
+## Demonstration
 
 We'll run the identification process on `POTS00DEU` hosted in this repo.  
 The following applies as long as at least one Meteo file is present in the pool.
 
 ```bash
-rinex-cli -i -f ./test_resources/MET/V2/POTS00DEU_R_20232540000_01D_05M_MM.rnx.gz
+rinex-cli -f ./test_resources/MET/V3/POTS00DEU_R_20232540000_01D_05M_MM.rnx.gz -i -a
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% Meteo Data %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+["POTS00DEU_R_20232540000_01D_05M_MM.rnx.gz"]
+EpochReport {
+    first: "2023-09-11T00:00:00 UTC",
+    last: "2023-09-11T23:55:00 UTC",
+    system: "UTC",
+    sampling: {
+        "dt=300s": 287,
+    },
+}
+Observables: ["PR", "TD", "HR"]
+TD sensor:
+model: "Vaisala"
+type: "HMP45A-P"
+PR sensor:
+model: "Vaisala"
+type: "PTU200"
+altitude above sea: 132.8177m
+HR sensor:
+model: "Vaisala"
+type: "HMP45A-P"
 ```
 
 The time frame tells you that the observations are expressed in UTC as all METEO RINEX.  
 The sampling of 6 observations per hour is strictly steady, no gaps were detected.  
-Only the typical sensors are present: Tempearture, Pressure and Moisture sensors.  
-The altitude above sea of the station is given, which is useful when loading its data into models.
+We only have three types of observations: Temperature, Pressure and Moisture.
+Some information about the sensors are given. The altitude above sea level of the sensor is given.
+This is interesting to know for atmospheric models.
