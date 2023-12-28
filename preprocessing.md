@@ -1,7 +1,7 @@
 Preprocessing toolkit
 =====================
 
-A preprocessing interface was developed and is summoned with the unique `-P` interface.
+A preprocessing interface was developed and is summoned with the unique `-P` interface.  
 
 `-P` is a true filter designer. Its interface is shared by both RINEXCLI and RNX2CGGTTS, as both operations require preprocessing to be truly efficient.
 
