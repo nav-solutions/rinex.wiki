@@ -30,7 +30,18 @@ PVT solutions are also wrapped as CSV to be easily exported to third party tools
 
 ## Position speed vectors and projections
 
-The solver has resolved positions that we compare to the user guess.
+The solver has resolved positions that we project on a world map 
+
+<img src="https://github.com/georust/rinex/wiki/plots/esbc_map_zoom.png" width="400"/>
+
+We also project the position errors between the resolved PVT and the user guess, in 3D
+
+<img src="https://github.com/georust/rinex/wiki/plots/errors3d.png" width="400"/>
+
+The receiver instantaneous X, Y, Z velocity components are presented in separate plots:
+
+<img src="https://github.com/georust/rinex/wiki/plots/velxy.png" width="600"/>
+<img src="https://github.com/georust/rinex/wiki/plots/velz.png" width="600"/>
 
 ## Dilution of precision
 
@@ -40,9 +51,10 @@ TODO: add illustration
 
 ## Receiver clock offset
 
-Each solution contains the offset in seconds, between the receiver local "time" and the selected timescale.
+T in PVT is the receiver clock offset to the selected timescale, which we present in a dedicated plot:
 
-TODO: add illustration
+<img src="https://github.com/georust/rinex/wiki/plots/rxclockdt.png" width="600"/>
+
 
 Toolbox limitations
 ===================
