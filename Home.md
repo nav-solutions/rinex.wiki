@@ -26,10 +26,10 @@ Topics we will discuss
 
 # Ecosystem
 
-RINEX and its applications are broad. We will often refer and discuss external libraries that make them possible
+This toolbox would not be possible without the incredible ecosystem available to the :crab: Rust community:
 
 - [Hifitime](https://github.com/nyx-space/hifitime) for advanced timing
-- [Nyx Space](https://github.com/nyx-space/nyx) for navigation 
-- [RTK-rs](https://github.com/rtk-rs) for navigation and positioning
-- [Geo](https://github.com/georust/geo) for calculations and positioning
+- [Nyx Space](https://github.com/nyx-space/nyx) for navigation at the scale of the Solar system
+- [RTK-rs](https://github.com/rtk-rs) a position solver
+- [Geo](https://github.com/georust/geo) for geospatial structures and calculations
 - [CGGTTS](https://github.com/gwbres/cggtts) for advanced clock comparison
