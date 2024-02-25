@@ -1,25 +1,25 @@
 Preprocessing toolkit
 =====================
 
-A preprocessing interface was developed and is summoned with the unique `-P` interface.  
+A preprocessing interface was developed and is summoned with `-P`.  
 
-`-P` is a true filter designer. Its interface is shared by both RINEXCLI and RNX2CGGTTS, as both operations require preprocessing to be truly efficient.
+`-P` is a true filter designer, in the sense that this single argument, allows designing complex operations. You can stack as many operations as you want, they will be implemented in according to the declaration order.
 
-It is important to master the preprocessing filer designer to operate this tool efficiently.
+Taking advantage of the preprocessor becomes very important to make the most of the following analysis. For example, record decimation or time reframing is how you can focus on a specific time frame to analyze. Applying an elevation mask is one of the typical operations we use to focus on quality data, for example in PPP.
 
-The preprocessing interface and its syntax was designed to emuate `glab` by ESA.
+The syntax of the preprocessor was designed somewhat follow `gLab`.
 
-The preprocessor accepts as many operations as you need (with individual `-P` invokation).
+## Behavior
 
-The preprocessor tolerates faulty descriptions: the operation simply does not apply.  
-The filter designer is not case sensitive.
+- Any amount of `-P` operations is permitted
+- Faulty description only results in a warning trace, it will not cause the
+analysis to cancel
+- By default operations apply to the whole context
+- You can focus operations on a specific file formats by using a prefix.
+The typical example is `obs:` to specify this operation should only apply to GNSS observations.
 
-All supported preprocessing operations can either apply to the entire context or a specific portion of the context (e.g: a signal or a type of RINEX).
-
-The preprocessor supports several operands. When the operand is ommited,
-the `=` (equality operand) is implied.
-
-List of supported Operands:
+In most operations, the preprocessor supports one of the following operands.
+When the operand is omitted, the equality operand (`=`) is implied.
 
 * Lower Than (<) 
 * Lower Than or Equals (<=) 
@@ -28,7 +28,9 @@ List of supported Operands:
 * Equals (=)
 * Ineq (!=)
 
-The interface will allow you to design and perform several different operations
+## Next step
+
+Proceed to some of our examples where we try to depict all functionalities:
 
 - [Data filtering](./preproc-filtering)
 - [Data smoothing](./preproc-smoothing)

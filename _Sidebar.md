@@ -15,8 +15,7 @@
     - [Observation Data ID](./observation-identification) 
     - [Meteo Data ID](./meteo-identification)
     - [BRDC Navigation Data ID](./Navigation-Identification)
-  - Preprocessing toolkit
-    - [An efficient filter designer](./Preprocessing)
+  - [Preprocessor: filter designer](./Preprocessing)
     - [Data filtering example](./preproc-filtering)
     - [Data decimation example](./preproc-decimation)
 - TEQC like operations
