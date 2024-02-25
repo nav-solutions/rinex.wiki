@@ -30,3 +30,9 @@ We recommend becoming familiar with SPP prior moving to PPP, especially if you a
 ## Precise Point Positioning
 
 PPP is currently under development
+
+## CGGTTS
+
+`RINEX-Cli` can express PVT solutions as [CGGTTS files for remote clock comparison](./CGGTTS),
+for so called "time transfer" technique.
+
