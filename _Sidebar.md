@@ -35,9 +35,8 @@
   - [Orbits](./Graph-Orbits)
   - [Clock states](./Graph-Clock)
   - [Atmosphere conditions](./Graph-Atmosphere)
-- Position Solver (-p)
-  - [Position solver basics](./positioning)
-  - [Code based metric position (SPP)](./spp)
+- [Position Solver (-p)](./Positioning)
+  - [Code based metric position (SPP)](./SPP)
   - [Code based centimetric positioning (PPP+Code)](./ppp-code)
   - [CGGTTS: remote clock comparison & time transfer](./CGGTTS)
 - Tutorials
