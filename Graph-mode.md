@@ -30,6 +30,11 @@ rinex-cli \
 ```
 
 When observable visualization is requested, all contained observations will be depicted.  
+In this example, Doppler shifts and received SSI are some of the available measurements:
+
+<img src="https://github.com/georust/rinex/wiki/plots/doppler.png" width="600"/>
+<img src="https://github.com/georust/rinex/wiki/plots/ssi.png" width="600"/>
+
 If you applied a filter condition like `-P L1C` to retain only a specific observable, 
 only this one is to be depicted. In our previous examples, we obtained all observables
 but only from 3 vehicles.
@@ -49,6 +54,8 @@ rinex-cli \
 
 DCB is rendered in a dedicated plot:
 
+<img src="https://github.com/georust/rinex/wiki/plots/dcb.png" width="600"/>
+
 Code Multi Path Bias (MP)
 =========================
 
@@ -61,6 +68,8 @@ rinex-cli \
 ```
 
 Code MP bias is rendered in a dedicated plot:
+
+<img src="https://github.com/georust/rinex/wiki/plots/codemp.png" width="600"/>
 
 GNSS signal combinations
 ========================
