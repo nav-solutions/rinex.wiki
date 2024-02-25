@@ -37,3 +37,4 @@ Read about other types of file operations we support
 
 - [File splitting](./file-split.md)
 - [File merging](./file-merging.md)
+- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md)

@@ -31,3 +31,11 @@ their reference clocks:
 ```bash
 rinex-cli -f WORKSPACE/OB712480/DIFFERENCED.23O.gz -g --csv
 ```
+
+## Next step
+
+Read about other types of file operations we support
+
+- [Time binning](./time-binning.md)
+- [File merging](./file-merging.md)
+- [File splitting](./file-split.md)
