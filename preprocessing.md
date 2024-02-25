@@ -33,6 +33,7 @@ When the operand is omitted, the equality operand (`=`) is implied.
 Proceed to some of our examples where we try to depict all functionalities:
 
 - [Data filtering](./preproc-filtering)
+- [Data subsampling (record decimation)](./preproc-decimation)
 - [Data smoothing](./preproc-smoothing)
-- [Record decimation (subsampling)](./preproc-decimation)
-- [Hatch filter: special code preprocessing](./preproc-hatch)
+- [Hatch filter: special code filter](./preproc-hatch)
+- [Focused preprocessor for PPP compliant complex contexts](./preproc-focused)
