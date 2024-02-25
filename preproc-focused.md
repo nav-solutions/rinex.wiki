@@ -31,4 +31,4 @@ Indeed, CGGTTS implies continuous observation of a signal carrier (usually phase
 for a 16' period. In this case, record decimation becomes disruptive and will break the default sampling recommendations.  
 You need to move on to a customized signal tracking strategy to combine special CGGTTS PVT formatting, and record decimation.
 
-Read more about CGGTTS special mode [in its dedicated page](./CGGTTS.md)
+Read more about CGGTTS special mode [in its dedicated page](./CGGTTS)
