@@ -40,3 +40,9 @@ rinex-cli \
 	-i -e
 ```
 
+## Next step
+
+Read about other types of file operations we support
+
+- [Time binning](./time-binning.md)
+- [File merging](./file-merging.md)

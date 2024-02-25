@@ -18,11 +18,12 @@
   - [Preprocessor: filter designer](./Preprocessing)
     - [Data filtering example](./preproc-filtering)
     - [Data decimation example](./preproc-decimation)
-- TEQC like operations
+- File operations
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
   - [File splitting](./file-split)
   - [File generation (input preservation)](./file-gen)
+  - [RINEX(A) - RINEX(B) diff op](./rinex-sub)
 - TEQC like data Quality Check
   - [QC and migrating from TEQC](./Quality-Check)
   - [QC examples](./Quality-Check-Examples)
@@ -35,7 +36,8 @@
   - [Orbits](./Graph-Orbits)
   - [Clock states](./Graph-Clock)
   - [Atmosphere conditions](./Graph-Atmosphere)
-- [Position Solver (-p)](./Positioning)
+- Position Solver (-p)
+  - [Introduction](./Positioning)
   - [Code based metric position (SPP)](./SPP)
   - [Code based centimetric positioning (PPP+Code)](./ppp-code)
   - [CGGTTS: remote clock comparison & time transfer](./CGGTTS)

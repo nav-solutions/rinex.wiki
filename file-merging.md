@@ -30,3 +30,10 @@ rinex-cli \
 
 [INFO rinex_cli] "WORKSPACE/ESBC00DNK_R_20201770000_01D_30S_MO/test.rnx.crx" has been generated
 ```
+
+## Next step
+
+Read about other types of file operations we support
+
+- [Time binning](./time-binning.md)
+- [File splitting](./file-split.md)

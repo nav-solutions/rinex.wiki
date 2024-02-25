@@ -5,7 +5,7 @@ Time binning is requested with `--tbin` and allows dividing an input context int
 This operation is typically used in data production workflows.  
 Time binning, like most file operations, is intended to work a context that are made of a single file format.
 
-In this example, we'll split a standard file into 8 files of 4 hour duration each.
+In this example, we'll split a standard file into 4 files of 4 hour duration each.
 
 ```bash
 rinex-cli \
@@ -30,3 +30,10 @@ rinex-cli \
     -f test_resources/MET/V3/POTS00DEU_R_20232540000_01D_05M_MM.rnx.gz \
     --tbin "4 hour"
 ```
+
+## Next step
+
+Read about other types of file operations we support
+
+- [File splitting](./file-split.md)
+- [File merging](./file-merging.md)
