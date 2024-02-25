@@ -22,6 +22,7 @@
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
   - [File splitting](./file-split)
+  - [File generation (input preservation)](./file-gen)
 - TEQC like data Quality Check
   - [QC and migrating from TEQC](./Quality-Check)
   - [QC examples](./Quality-Check-Examples)
