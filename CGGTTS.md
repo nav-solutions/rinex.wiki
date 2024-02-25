@@ -1,26 +1,55 @@
 CGGTTS: remote clocks comparison
 ================================
 
-The position solver (`-p`) integrated to `RINEX-Cli` allows formatting
-the PVT solutions in CGGTTS format. 
-
-CGGTTS format is a file format [specified by BIPM](https://www.bipm.org/documents/20126/52718503/G1-2015.pdf/f49995a3-970b-a6a5-9124-cc0568f85450) that RINEX-Cli supports by combining 
+`RINEX-Cli` combines the
 the [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) 
-to the [CGGTTS library core](https://docs.rs/cggtts/4.1.4/cggtts/),
-to form an efficient solver.
+and the [CGGTTS library](https://docs.rs/cggtts/4.1.4/cggtts/) to 
+convert navigation PVT solutions to CGGTTS format.
 
+CGGTTS is a file format [specified by BIPM](https://www.bipm.org/documents/20126/52718503/G1-2015.pdf/f49995a3-970b-a6a5-9124-cc0568f85450) that describes
+a local clock behavior compared to a GNSS time scale and clocks embedded onboard satellites, usually from a unique constellation.
 
-CGGTTS track formatting has the [same requirements as SPP/PPP](./Positioning) and the same behavior. You can customize the position solver to increase performance and output resolution.
+CGGTTS resolution has therefore the [same requirements as SPP/PPP resolution](./Positioning).  
+The CGGTTS track solver has also a behavior that is very close to the position solver, considering this is the main part of the task. 
+Basically, anything possible in Position solving applies to CGGTTS solving.
 
-CGGTTS is thought to represent 1E-9/1E-10 remote clock differences by performing two remote SPP/PPP position resolution.
-This is a so called "Time Transfer" technique although that term does not really make sense. It is truly a technique to compare two remote clocks. It is important to understand the file format is thought so the _aposteriori_ comparison can take place at any point in time, and will always exhibit the same result. This is the main reason why CGGTTS uses UTC timestamps, whereas GNSS files, like RINEX, usually prefer GNSS timescales.
+CGGTTS is a method to compare two remote clocks to one another, by means of two remote SPP/PPP resolution against the same vehicles in sight.  
+This is a so called "Time Transfer" technique although it is more accurate to call this a clock comparison technique.
 
-Another aspect of CGGTTS is it's measurement scheduling table. Expressed in UTC, it  allows generating so called "synchronous" files on both remote sites. That means you can easily exchange those files are directly compare the clocks once you have reuninted the two files, usually over network communication.
+CGGTTS is specified so files can be exchanged and the comparison is directly made by comparing two CGGTTS files. 
+This is the main reason why CGGTTS uses the UTC timescales, as opposed to anything we've dealt with so far.  
 
-Note that CGGTTS requires more computation than simple positioning, so it will always be slightly slower than the default position solver.
+CGGTTS measurements are scheduled along a table that is expressed in UTC and allows generating "synchronous" files, so each entry can be directly compared: no need for interpolation.  
 
-## Code based CGGTTS resolution
+Our CGGTTS toolbox resepects this table by default, but that can also be customized.
 
-As previously stated, `-p` supports SPP code based precise position resolution.  
+Note that CGGTTS requires more computation than position solving, so it will always be slower than just solving positions.
 
-When using RINEX-Cli with good quality data and this resolution strategy, you can rapidly generate CGGTTS files with some nanosecond precision.
+Command line
+============
+
+`--cggtts` activates the special PVT solver and it can only be activated if `-p` is already activated.
+
+Any other position solving options still apply, like customizing the default settings for example.
+
+Output products
+===============
+
+CGGTTS track resolution outputs [PVT output products](./Positioning) and one or more CGGTTS files.
+
+Code based (SPP) CGGTTS resolution
+==================================
+
+In this section, we convert code based (SPP) PVT solutions into CGGTTS.  
+Although this is the "simplest" form of CGGTTS tracks formation, by injecting high quality data into this, we can already expect very good results.
+
+```bash
+rinex-cli \
+    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
+    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
+    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
+    -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
+    -P GPS \ # focus on GPS vehicles
+    -p --spp \ # force to SPP method
+    --cggtts # request CGGTTS track formation
+```
