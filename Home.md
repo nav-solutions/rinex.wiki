@@ -26,7 +26,7 @@ Topics we will discuss
 
 # Ecosystem
 
-This toolbox would not be possible without the incredible ecosystem available to the :crab: Rust community:
+This toolbox would not be possible without the incredible ecosystem available to the Rust community :crab: :
 
 - [Hifitime](https://github.com/nyx-space/hifitime) for advanced timing
 - [Nyx Space](https://github.com/nyx-space/nyx) for navigation at the scale of the Solar system
