@@ -85,7 +85,11 @@ All our post processing apps accepts any amount of files.
 This means you can load more than 24 hours of data from a given data provider or receiver.  
 There is not theoretical limitation to the amount of data you can load in a single session.
 
-## Position solving use case
+## Precise Products
 
-When solving navigation solutions, we need overlapping Observation and Navigation Data.  
-The presence of SP3 in the pool is a big plus to the solving process: we highly recommend adding SP3 of that day.
+This ecosystems supports all most all precise products.   
+The most common ones being SP3 and precise Clock files.  
+That means you can load these formats to form a PPP compliant context.  
+
+:warning: precise products should never be mixed, you should always use precise products
+that were published by the same analysis center.
