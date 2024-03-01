@@ -65,6 +65,26 @@ Easy rule of thumbs to garantee to respect this point:
 - either always load your observation files with `-f` individually
 - always put your observations in dedicated folder (`-d`)
 
+## GNSS navigation context
+
+A GNSS compliant context must contain raw signal information and orbital information.  
+In RINEX format, that means combining OBS RINEX and NAV RINEX.  
+
+`RINEX-Cli` allows loading almost all RINEX formats into the context pool, therefore
+allows forming navigation compliant context. You can do this by loading different kind
+of file formats with `-f` or `-d`. 
+This is typically used in either [QC opmode](./Quality-Check) or [Post Processed Positioning](./positioning)
+opmodes, basically scenarios where we're interested in solving precise positions.
+
+Example: 
+
+```bash 
+rinex-cli \
+  -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
+  -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
+  -i -a
+```
+
 ## Directory and recursive loading
 
 `-d` is most convenient when trying to overlap your RINEX Observations with Navigation, Meteo sensors or other datasets.
@@ -93,3 +113,16 @@ That means you can load these formats to form a PPP compliant context.
 
 :warning: precise products should never be mixed, you should always use precise products
 that were published by the same analysis center.
+
+You can load precise products with `-f` or `-d` as previously described, simply adapt the command line.  
+This is used to form a `PPP` compliant context, example:
+
+
+```bash
+rinex-cli \
+    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
+    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
+    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
+    -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
+    -p --spp
+```
