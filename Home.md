@@ -17,11 +17,10 @@ If you encounter any troubles reproducing one of the examples
 
 Topics we will discuss
 
-* GNSS and its typical applications 🛰️ 
-* Navigation 🧭 
-* Timing 🕐 
-* Radio communications 📡 
-* Atmospherical conditions 🌧️ 
+* GNSS and Navigation 🧭 
+* Timing and Time transfer 🕙 🕐
+* Radio communications 📡
+* Atmosphere analysis 🌧️ 
 * Open Data 💹 
 
 # Ecosystem
