@@ -35,7 +35,6 @@ This toolbox would not be possible without the incredible ecosystem available to
 
 - [Download or build the toolbox](./build-the-apps)
 - [Learn GNSS data into the toolbox](./file-loading)
-- Design your workflow
 - [Analyze your data](./Graph-Mode)
 - [Evaluate the Quality of your data](Quality-Check)
 - [Resolve Precise Positions](./Positioning)
