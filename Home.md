@@ -38,4 +38,4 @@ This toolbox would not be possible without the incredible ecosystem available to
 - [Analyze your data](./Graph-Mode)
 - [Evaluate the Quality of your data](Quality-Check)
 - [Resolve Precise Positions](./Positioning)
-- [CGGTTS: Position solver as Remote Clock Comparator](./CGGTTS)
+- [CGGTTS: Position solving for Remote Clock Comparison](./CGGTTS)
