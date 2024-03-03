@@ -8,8 +8,8 @@
   - [Take advantage of the rust logger](./logs)
 - Basic Workflow
   - [Load your data](./file-loading)
-    - [SP3: Orbital Precise Products](./SP3)
-    - [Clock RINEX: Time Domain Precise Products](./Clock-RINEX)
+    - [SP3: Precise Orbital Products](./SP3)
+    - [Clock RINEX: Precise Time Domain Products](./Clock-RINEX)
   - [CRINEX: the RINEX compression algorithm](./Crinex)
     - [CRNX2RNX usage and application](./crx2rnx)
     - [RNX2CRNX usage and application](./rnx2crnx)
