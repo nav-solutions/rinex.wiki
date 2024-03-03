@@ -56,4 +56,12 @@ Code MP bias is rendered in a dedicated plot:
 GNSS signal combinations
 ========================
 
-TODO
+`RINEX-Cli` knows how to form all standard GNSS carrier signal recombinations.  
+They are formed in a dedicated plot, in this example, we request both the Geometry Free
+combination to be plotted:
+
+```bash
+rinex-cli \
+    -P G05,G15,G08 \ # reduce data quantity
+    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz -g --gf
+```
