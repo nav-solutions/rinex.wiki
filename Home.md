@@ -34,7 +34,7 @@ This toolbox would not be possible without the incredible ecosystem available to
 # Getting started
 
 - [Download or build the toolbox](./build-the-apps)
-- [Learn GNSS data into the toolbox](./file-loading)
+- [Load GNSS data into the toolbox](./file-loading)
 - [Analyze your data](./Graph-Mode)
 - [Evaluate the Quality of your data](Quality-Check)
 - [Resolve Precise Positions](./Positioning)
