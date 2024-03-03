@@ -1,14 +1,14 @@
-OBS RINEX visualizations
-========================
+Carrier Signal plots
+====================
 
-When GNSS observations have been lodaed, you can request their visualization with `-o,--obs`.  
+Loading GNSS signal observations into the toolbox, allows their dedicated plot which you can request with `-o,--obs`.
 
-These files have tendency to be quite heavy, for demonstration purposes we will focus
-only a few SV:
+Like Clock RINEX and other products that have a high sample rate, these files are quite heavy, therefore it is recommended
+to at least focus on the `Constellation` or the couple of `Satellites` you're interested in. 
 
 ```bash
 rinex-cli \
-    -P G05,G15,G08 \ # reduce data quantity
+    -P G05,G15,G08 \ # reduce data quantity, refer to Preprocessing toolbox
     -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz -g -o
 ```
 
@@ -22,9 +22,7 @@ If you applied a filter condition like `-P L1C` to retain only a specific observ
 only this one is to be depicted. In our previous examples, we obtained all observables
 but only from 3 vehicles.
 
-Note that observable visualization also applies to Meteo sensors:
-
-
+Note that `-o,--obs` (observable) visualization also applies to [Meteo sensors](Graph-Meteo).
 
 Differential Code Bias (DCB)
 ============================
