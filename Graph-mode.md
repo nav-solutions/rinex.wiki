@@ -15,7 +15,7 @@ rinex-cli \
 
 Available options depend on the data that was provided
 
-- [GNSS Carrier signal visualization with Observation RINEX](Graph-Observation)
+- [GNSS Carrier view](Graph-Observation)
 - [Meteo sensor data](Graph-Meteo)
 - [Orbital attitude projections](Graph-Orbit)
 - [Clock state visualization](Graph-Clock)
