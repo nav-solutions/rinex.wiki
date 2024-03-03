@@ -35,6 +35,7 @@
   - [GNSS Signal View](./Graph-Observation)
   - [Meteo Sensors View](./Graph-Meteo)
   - [Orbital projection](./Graph-Orbits)
+  - [Sky Plot View](./Graph-SkyPlot)
   - [Clock States View](./Graph-Clock)
   - [Atmosphere conditions](./Graph-Atmosphere)
 - Position Solver (-p)
