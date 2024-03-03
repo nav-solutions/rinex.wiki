@@ -15,8 +15,6 @@ If you encounter any troubles reproducing one of the examples
 
 # Relevant topics
 
-Topics we will discuss
-
 * GNSS and Navigation 🧭 
 * Timing and Time transfer 🕙 🕐
 * Radio communications 📡
