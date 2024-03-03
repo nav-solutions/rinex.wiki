@@ -1,7 +1,7 @@
 Clock RINEX: Precise Time domain Products
 =========================================
 
-The toolbox allows the user to load Clock RINEX precision products into the context.
+The toolbox allows the user to load Clock RINEX (high precision) products into the context.
 
 When doing so:
 
