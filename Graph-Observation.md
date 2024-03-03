@@ -12,15 +12,14 @@ rinex-cli \
     -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz -g -o
 ```
 
-When observable visualization is requested, all contained observations will be depicted.  
+When observable visualization is requested, all contained observations will be depicted.   
 In this example, Doppler shifts and received SSI are some of the available measurements:
 
 <img src="https://github.com/georust/rinex/wiki/plots/doppler.png" width="600"/>
 <img src="https://github.com/georust/rinex/wiki/plots/ssi.png" width="600"/>
 
-If you applied a filter condition like `-P L1C` to retain only a specific observable, 
-only this one is to be depicted. In our previous examples, we obtained all observables
-but only from 3 vehicles.
+If you applied a filter condition like `-P L1C` to retain only a specific signal, only this one is to be depicted.   
+In our previous examples, we obtained all observables but only from 3 vehicles.
 
 Note that `-o,--obs` (observable) visualization also applies to [Meteo sensors](Graph-Meteo).
 
