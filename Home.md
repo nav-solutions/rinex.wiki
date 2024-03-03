@@ -30,3 +30,13 @@ This toolbox would not be possible without the incredible ecosystem available to
 - [RTK-rs](https://github.com/rtk-rs) a position solver
 - [Geo](https://github.com/georust/geo) for geospatial structures and calculations
 - [CGGTTS](https://github.com/gwbres/cggtts) for advanced clock comparison
+
+# Getting started
+
+- [Download or build the toolbox](./build-the-apps)
+- [Learn GNSS data into the toolbox](./file-loading)
+- Design your workflow
+- [Analyze your data](./Graph-Mode)
+- [Evaluate the Quality of your data](Quality-Check)
+- [Resolve Precise Positions](./Positioning)
+- [CGGTTS: Position solver as Remote Clock Comparator](./CGGTTS)
