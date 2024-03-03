@@ -33,6 +33,15 @@ Example:
 
 ## Clock RINEX and PPP
 
-Clock RINEX should always be loaded when resolving precise positions.
+Clock RINEX should always be loaded when solving precise positions.
 
+Clock RINEX either removes the need to interpolate the Clock state, which makes
+the solving process much faster, or enables it because it is highly unrecommended
+to interpolate any other product in time. 
 
+:warning: `RINEX-Cli` will prefer Clock RINEX over SP3 over broadcast navigation,
+but will always perform interpolation if need be: it is up to you to form the correct
+context by providing correct input data.
+
+Note that the best PPP results can only be achieved if [SP3 precise products](./SP3) are also combined
+to Clock RINEX, but for orbital states.
