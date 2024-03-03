@@ -34,7 +34,7 @@
   - [Graph mode basics](./Graph-Mode)
   - [GNSS Signal View](./Graph-Observation)
   - [Meteo Sensors View](./Graph-Meteo)
-  - [Orbital project](./Graph-Orbits)
+  - [Orbital projection](./Graph-Orbits)
   - [Clock States View](./Graph-Clock)
   - [Atmosphere conditions](./Graph-Atmosphere)
 - Position Solver (-p)
