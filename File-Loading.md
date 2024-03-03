@@ -107,22 +107,20 @@ There is not theoretical limitation to the amount of data you can load in a sing
 
 ## Precise Products
 
-This ecosystems supports all most all precise products.   
-The most common ones being SP3 and precise Clock files.  
-That means you can load these formats to form a PPP compliant context.  
+This ecosystems supports both Orbital precise products (SP3) and time domain (Clock RINEX)
+precise products. Loading them allows forming a PPP compliant context.
 
-:warning: precise products should never be mixed, you should always use precise products
-that were published by the same analysis center.
+:warning: precise products should never be mixed: you should always use precise products
+that were published by the same laboratory.
 
-You can load precise products with `-f` or `-d` as previously described, simply adapt the command line.  
-This is used to form a `PPP` compliant context, example:
+## SP3: precise orbital product
 
+You can load SP3 products with `-f` or `-d` as previously described.
 
-```bash
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
-    -p --spp
-```
+Adding SP3 to the context will enable several [new possibilities](./SP3)
+
+## Clock RINEX: precise time domain product
+
+You can load CLK products with `-f` or `-d` as previously described.
+
+Adding CLK to the context will enable several [new possibilities](./Clock-RINEX)
