@@ -35,7 +35,8 @@ Any other position solving options still apply, like customizing the default set
 Output products
 ===============
 
-CGGTTS track resolution outputs [PVT output products](./Positioning) and one or more CGGTTS files.
+CGGTTS track resolution will generate one or more CGGTTS files.   
+Each file contains 24h of tracking so the total number of files to be generated depends on the time frame you have loaded.
 
 Code based (SPP) CGGTTS resolution
 ==================================
