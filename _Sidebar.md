@@ -20,7 +20,7 @@
   - [Preprocessor: filter designer](./Preprocessing)
     - [Data filtering example](./preproc-filtering)
     - [Data decimation example](./preproc-decimation)
-- File operations
+- [File operations](./fops)
   - [Time binning](./time-binning)
   - [File merging](./file-merging)
   - [File splitting](./file-split)
