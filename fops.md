@@ -55,4 +55,6 @@ File Operations that generate a file serie, like [Time binning](./time-binning) 
 Move on to each dedicated operation
 
 - [Time binning](./time-binning) forms an evenly spaced (in time) Batch of RINEX files from one RINEX file
- 
+- [File splitting](./file-split.md) splits original file(s) into two at a specific `Epoch`
+- [File merging](./file-merging.md) combines two RINEX files into a single file. 
+- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md) substracts RINEX `B` file to `A` and format the results as a RINEX file
