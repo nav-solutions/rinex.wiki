@@ -6,6 +6,18 @@ Precise positioning is one of the most major opmodes of RINEX-Cli.
 RINEX-Cli combines the [RINEX core library](https://docs.rs/rinex/latest/rinex/struct.Rinex.html) and the [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) to create a very efficient and powerful interface.
 
 Post processed precise position is requested with `-p`.
+The objective here is to locate the GNSS receiver with the highest accuracy.  
+The output are called PVT solutions for Precise, Velocity, Time solutions.  
+
+RINEX-Cli currently only applies to static and geodetic positioning, where the
+position _of a single receiver_ is known ahead of time (usually by means of a geodetic survey), and we
+use that position to compare how well we perform. Soon (once PPP is fully stabilized)
+we will unlock dynamic positioning (roving) and will improve how to manage a possible
+reference point (geodetic survey).
+
+Post processed positioning either deploys in default configuration,
+or using a custom setup that is defined with `-c`. Either way,
+the logger will let you know the configuration that is being used.
 
 Requirements
 ============
@@ -20,6 +32,21 @@ to truly work. Running SPP on high quality data will exhibit very performant res
 Poor quality of data will dramatically reduce the output accuracy you can reach.
 
 To verify the quality of your context, the `-Q` [Quality Check opmode](./Quality-Check) is there.  
+
+To define the reference point (that we also refer to as the "apriori position"),
+we have two options
+
+- most of the time it is defined in the input RINEX.
+In this case you don't have anything to do, we pick it up automatically.
+- or you can manually specify it with the `--apriori` option.
+
+To determine whether it is contained in a RINEX context, you can first run a couple of
+the analysis we propose, or try a `-p` run and read the logs.
+
+The minimal requirement for this tool to produce solutions, will always be at least one 
+Observation RINEX and one Navigation RINEX. The optimal context will always be to 
+couple these files to one related SP3 and Clock RINEX files. In this case, you are forming
+a 100% PPP compliant context. This truly help us (even computation wise) to generate PVT solutions.
 
 Output products
 ===============
@@ -59,8 +86,18 @@ T in PVT is the receiver clock offset to the selected timescale, which we presen
 Toolbox limitations
 ===================
 
-This ecosystem does not support Glonass Time and IRNSS Time correctly. 
-You cannot resolve positions on these two systems correctly. 
+- :warning: Navigation is currently limited to GPS vehicles,
+this reduces the type of data you can inject into this tool.
+
+Default settings
+================
+
+This ecosystem prefers accuracy over calculation time.
+One possible usecase is to downgrade the default setup (use custom settings),
+to reduce calculation time a little bit.
+Another usecase is to reduce the interpolation order, especially when using
+short RINEX (like only a few hours of observation). This is not needed when
+using complete 24h RINEX files.
 
 Single Point Positioning
 ========================
