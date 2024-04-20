@@ -82,12 +82,22 @@ T in PVT is the receiver clock offset to the selected timescale, which we presen
 
 <img src="https://github.com/georust/rinex/wiki/plots/rxclockdt.png" width="600"/>
 
-
 Toolbox limitations
 ===================
 
 - :warning: Navigation is currently limited to GPS vehicles,
 this reduces the type of data you can inject into this tool.
+
+Use the Logs !
+==============
+
+Use the Rust logger (see other introduction pages) to truly understand what's happening.  
+It is important to pay attention during initial phase, the solver will let you know if the provided
+data is somewhat strange or could be improved. 
+The solver will always let you know when something's wrong, especially why it failed to produce a solution.
+
+For advanced user, the solver will easily emphasize which Epoch it is targetting, the current orbital and temporal context
+and also signal quality.
 
 Default settings
 ================
@@ -99,18 +109,37 @@ Another usecase is to reduce the interpolation order, especially when using
 short RINEX (like only a few hours of observation). This is not needed when
 using complete 24h RINEX files.
 
+Available presets
+=================
+
+Use the preset we propose in this toolbox to get started and tweak them.
+The preset are located in `rinex-cli/config/rtk` and are formatted in JSON.
+
+Unfortunately commets are not allowed in JSON, therefore you have to refer to this Wiki page to truly understand them.
+
+`GPST_SPP_BASIC.json` is the ""most"" basic configuration, the method is SPP, interpolation order is compliant
+with complete 24h RINEX observation (reduce that if need be). All compensations are activated as we aim towards
+high accuracy. Remove one of them to see how this physically impact the solutions.
+
+`gpst_ppp_basic.json` si the basic PPP configuration. It is the exact same configuration as the previous one,
+but the method is switched to PPP. Use this one to compare both methods.
+
 Single Point Positioning
 ========================
 
 So called [Single Point Positioning (SPP)](./SPP), which is kind of poorly named, is supported by this toolbox.  
 We recommend becoming familiar with SPP prior moving to PPP, especially if you are new to precise positioning.
 
-`RINEX-Cli` is preset to PPP by default, you can "downgrade" to SPP by combinding `--spp` to the `-p` opmode.
+"SPP" is define in the "Method" field of the configuration setup.
 
 Precise Point Positioning
 =========================
 
-PPP is currently under development
+We currently propose a Code based PPP positioning method. 
+In this case, the Ionospheric bias is measured and no longer modeled. This is the best thing to do regarding this topic
+and it actually saves calculation time. 
+
+Code based PPP will present similar results to advanced SPP.
 
 ## CGGTTS
 
