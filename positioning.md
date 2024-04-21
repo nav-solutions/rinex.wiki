@@ -85,8 +85,17 @@ T in PVT is the receiver clock offset to the selected timescale, which we presen
 Toolbox limitations
 ===================
 
-- :warning: Navigation is currently limited to GPS vehicles,
-this reduces the type of data you can inject into this tool.
+Navigation is currently not feasible using the following constellations
+  - IRNSS
+  - Glonass
+  - QZSS
+  - SBAS
+
+Use the proposed filter to filter out those constellations.  
+Note that QZSS is to be supported very soon, the others will come after that.
+
+Also note that this toolkit has been extensively used with GPS and a little bit of Galileo.
+We sill have to thorouhgly use Galilo and get started with BeiDou. Any help is welcome.
 
 Use the Logs !
 ==============
