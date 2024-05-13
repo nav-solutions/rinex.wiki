@@ -7,6 +7,13 @@ In order for this method to work, you need to present PR observations on more th
 This allows accurate Ionosphere delay compensation: we obtain similar results [as to SPP](./SPP) without the need to model
 the ionosphere impact.
 
+## CPP versus PPP
+
+- Similar Ionosphere bias cancellation
+- No phase observation required: less signal observations required
+- Troposphere is modeled and currently impossible to add to the Kalman filter, even when Filter is set to Kalman
+- Reach advanced SPP results easier but still limited to metric solutions
+
 ## GPS metric positioning
 
 Even though Ionosphere modeling is now turned off, we still obtain similar results to our best SPP examples:

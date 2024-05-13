@@ -22,11 +22,11 @@ This allows you to set the navigation filter to Kalman while working with SPP (S
 
 ## SPP versus PPP
 
-- Code based calculations, no phase to be considered means less data to provide and it's easier to present candidate vehicles
-- The Ionospheric delay is modeled, not measured (when set in the Modeling section of the config script)
-- The Tropospheric delay is by default Modeled. We will soon have the ability to use the Kalman Filter to postfit the model.
-That is currently unavailable.
-- Providing L2 or L5 observations will enable more solutions possilibities (more candidates) but will not improve overall performances.
+- Single carrier method: need to gather fewer signals
+- Providing L2 or L5 observations will enable more candidates but will not improve overall performances
+- Phase observation is not required
+- No Ionosphere contribution cancellation, can only be modeled
+- Troposphere is modeled and currently impossible to add to the Kalman filter, even when Filter is set to Kalman
 - Precise products like SP3 and Clock RINEX are originally not intended to be loaded, but you can do it and it severly helps the solving process.
 
 ## Basic SPP
