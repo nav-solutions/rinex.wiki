@@ -40,8 +40,8 @@
   - [Atmosphere conditions](./Graph-Atmosphere)
 - Position Solver (-p)
   - [Introduction](./Positioning)
-  - [Code based metric position (SPP)](./SPP)
-  - [Code based centimetric positioning (PPP+Code)](./ppp-code)
+  - [Metric Positioning with SPP](./SPP)
+  - [Metric Positioning with CPP](./CPP)
   - [CGGTTS: remote clock comparison & time transfer](./CGGTTS)
 - Tutorials
   - [ESBC00(DNK) 2020/07/06 analysis](./esbcdnk-analysis)

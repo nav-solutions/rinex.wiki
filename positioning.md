@@ -3,17 +3,17 @@ Precise Positioning (-p)
 
 Precise positioning is one of the most major opmodes of RINEX-Cli.  
 
-RINEX-Cli combines the [RINEX core library](https://docs.rs/rinex/latest/rinex/struct.Rinex.html) and the [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) to create a very efficient and powerful interface.
+RINEX-Cli combines the [RINEX core library](https://docs.rs/rinex/latest/rinex/struct.Rinex.html) 
+and the [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) to create a very efficient and powerful interface.
 
-Post processed precise position is requested with `-p`.
-The objective here is to locate the GNSS receiver with the highest accuracy.  
-The output are called PVT solutions for Precise, Velocity, Time solutions.  
+Post processed precise position is requested with `-p`.   
+Its objective is to resolve Position Velocity and Time (PVT) solutions with high accuracy.  
 
 RINEX-Cli currently only applies to static and geodetic positioning, where the
 position _of a single receiver_ is known ahead of time (usually by means of a geodetic survey), and we
-use that position to compare how well we perform. Soon (once PPP is fully stabilized)
-we will unlock dynamic positioning (roving) and will improve how to manage a possible
-reference point (geodetic survey).
+use that position to compare how well we perform. Once PPP is completed (current work in progress),
+we will start by unlocking dynamic positioning (roaming) and allow the possibility to present the solutions
+without the position known ahead of time.
 
 Post processed positioning either deploys in default configuration,
 or using a custom setup that is defined with `-c`. Either way,
@@ -38,15 +38,42 @@ we have two options
 
 - most of the time it is defined in the input RINEX.
 In this case you don't have anything to do, we pick it up automatically.
-- or you can manually specify it with the `--apriori` option.
+- or you can manually specify coordinates, either with `--rx-geo` for coordinates
+expressed as Latitude and Longitudes DDEG, or `--rx-ecef` for coordinates expressed as
+ECEF [m] WGS84.
 
-To determine whether it is contained in a RINEX context, you can first run a couple of
-the analysis we propose, or try a `-p` run and read the logs.
+To determine whether a refernece position is described in your context or not, you
+can run a couple of our analysis and read the logs.
 
 The minimal requirement for this tool to produce solutions, will always be at least one 
 Observation RINEX and one Navigation RINEX. The optimal context will always be to 
 couple these files to one related SP3 and Clock RINEX files. In this case, you are forming
 a 100% PPP compliant context. This truly help us (even computation wise) to generate PVT solutions.
+
+Notes on Constellation and Timescales
+=====================================
+
+The framework allows expressing the final clock offset in any desired TimeScale.  
+This is set by the `TimeScale` option of the Config script.  
+This is useful for example, to express solutions as UTC and not GPST.
+
+Depending on the Constellation you want to work with, some limitations will apply.
+
+Note that this framework currently garantees sane results in GPS and Galileo. 
+We are currently working on unlocking QZSS and BeiDou.
+
+For PPP the best scenario is to work with GPS, Galileo or Glonass, considering
+the IGS/NASA high precision products are available for all of them.
+
+When working with BeiDou (BDS), SP3 and CLK RINEX products do not seem to exist.  
+If you know how to gather such data, please let us know.  
+If that is true, that means you are limited to broadcast Radio navigation and solutions
+will be degraded (not fully PPP compatible).
+
+Notes on Signal and Signal Quality
+==================================
+
+Precise positioning and therefore, advanced solver strategies, required good quality data and more signal observations. For example in Code PPP (CPP) we need pseudo range observations on two separate frequencies. In PPP (so called Precise Point Positioning), we need pseudo range and phase observations on two separate frequencies. 
 
 Output products
 ===============
@@ -55,7 +82,7 @@ The position solver generates several plots (in HTML) that represent the PVT sol
 The most important ones are the world map centered around the position and the receiver clock offset.  
 PVT solutions are also wrapped as CSV to be easily exported to third party tools.
 
-## Position speed vectors and projections
+## Position and Velocity vectors
 
 The solver has resolved positions that we project on a world map 
 
@@ -65,7 +92,8 @@ We also project the position errors between the resolved PVT and the user guess,
 
 <img src="https://github.com/georust/rinex/wiki/plots/errors3d.png" width="400"/>
 
-The receiver instantaneous X, Y, Z velocity components are presented in separate plots:
+The X, Y, and Z 3D error and 3D velocity errors are also presented in separate plots. 
+This is the best option to visualize precisely how good we are performing
 
 <img src="https://github.com/georust/rinex/wiki/plots/velxy.png" width="600"/>
 <img src="https://github.com/georust/rinex/wiki/plots/velz.png" width="600"/>

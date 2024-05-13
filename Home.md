@@ -37,5 +37,5 @@ This toolbox would not be possible without the incredible ecosystem available to
 - [Load GNSS data into the toolbox](./file-loading)
 - [Analyze your data](./Graph-Mode)
 - [Evaluate the Quality of your data](Quality-Check)
-- [Resolve Precise Positions](./Positioning)
-- [CGGTTS: Position solving for Remote Clock Comparison](./CGGTTS)
+- [Resolve Precise PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions (remote clock comparison)](./CGGTTS)
