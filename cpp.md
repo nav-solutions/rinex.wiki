@@ -14,7 +14,9 @@ the ionosphere impact.
 - Troposphere is modeled and currently impossible to add to the Kalman filter, even when Filter is set to Kalman
 - Reach advanced SPP results easier but still limited to metric solutions
 
-## GPS metric positioning
+## Examples
+
+### (1) GPS metric positioning
 
 Even though Ionosphere modeling is now turned off, we still obtain similar results to our best SPP examples:
 

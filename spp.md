@@ -29,11 +29,13 @@ This allows you to set the navigation filter to Kalman while working with SPP (S
 - Troposphere is modeled and currently impossible to add to the Kalman filter, even when Filter is set to Kalman
 - Precise products like SP3 and Clock RINEX are originally not intended to be loaded, but you can do it and it severly helps the solving process.
 
-## Basic SPP
+## Examples
+
+### (1) Basic SPP
 
 TODO: add example of SPP without SP3 and Clock
 
-## GPS metric positioning
+### (2) GPS metric positioning
 
 By providing good quality data and PPP compliant format, it is possible to obtain very good results, while still
 using a code based resolution method.
@@ -49,7 +51,7 @@ rinex-cli \
     | tee logs.txt
 ```
 
-## Advanced SPP on Galileo
+### (3) Galilao and Advanced tuning
 
 In this example, we switch to Kalman filter (most advanced filter), add more data quality criteria
 
