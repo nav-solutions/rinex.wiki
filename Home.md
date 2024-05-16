@@ -29,7 +29,17 @@ This wiki serie will explain what RINEX and GNSS data processing in general dema
 on navigation, positioning and timing applications. We will discuss SP3 and other high end products
 that are typically required in precise and advanced applications.
 
-Our examples usually work with GPS, Galileo and other possibly other constellations.
+The following pages depict what our `RINEX-Cli` application is capable of.   
+It is one command line application, that is fast and easy to deploy, without any GUI as of today.  
+We plan on developping a Graphical Interface once most of the opmodes have been accomplished.
+
+`RINEX-Cli` is growing as some kind of Teqc + Anubis + RTKLib combination.  
+You will find options and operations that are similar to all three applications, if you are familiar with them.  
+
+Like `Teqc` we propose a QC capability. Like `RTKLib` we have a PVT solver that is most likely easier to tweak
+and operate.
+
+Our examples usually involve GPS and Galileo, but we try to provide and support other Constellations nowadays.
 
 # Ecosystem
 
