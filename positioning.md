@@ -180,11 +180,11 @@ Pay attention to the initial phase where we analyze the input dataset and verify
 configuration. The solver will always let you know if something is limiting or could be improved.
 It will also let you know if a configuration is not realistic, with respect to the input data.
 
-## Getting started
+Getting started
+===============
 
 - [Single Point Positioning strategy (SPP)](./SPP) - including several examples.
 This strategy allows metric solutions (1m error), in best scenarios
-  - 
 - [Code based Precise Point Positioning (CPP)](./CPP) - including several examples.
 This strategy reaches metric solutions (1m error) more easily, but requires a secondary signal (like L2 or L5)
 - [Precise Point Positioning (PPP)](./PPP) - including several examples.
