@@ -61,3 +61,12 @@ Some examples may involve other applications (binaries) that are external to thi
 
 The [CGGTTS tools](https://github.com/gwbres/cggtts) are developed and maintained by Guillaume W. Bres and hosted on Github.  
 Some of the following tutorials require the `cggtts-cli` application to be accessible within the `$PATH`: follow the previous process and apply it to that repository. 
+
+## What's next
+
+- [Define your workspace](./Workspace)
+- [Perform file operations](./FOPS)
+- [Plot your dataset](./Graph-mode)
+- [Perform QC analysis](./Quality-Check)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)

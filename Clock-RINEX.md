@@ -1,14 +1,19 @@
 Clock RINEX: Precise Time domain Products
 =========================================
 
-The toolbox allows the user to load Clock RINEX (high precision) products into the context.
+Clock RINEX are one special RINEX file format. Like SP3, they are high end product that are
+post processed, not compatible with real time positioning.
 
-When doing so:
+Attaching a Clock RINEX file makes the provided context PPP compliant. It also
+unlocks new features in the command line, like:
 
-- the provided context becomes PPP compliant in terms of temporal information
 - new temporal visualizations become available
 - the Radio/Clk residual analysis becomes available
-- the precise position solving process may become faster (see down below)
+
+When targetting [ultimate PPP results](./PPP), it is required that the Clock RINEX
+files be expressed in the same timescale as the Observation RINEX.
+
+If you fail in doing so, the `-p` logs will let you know by printing some warnings.
 
 ## Time domain analysis
 
@@ -30,18 +35,11 @@ Example:
    -g --clk --clk-residual
 ```
 
+## What's next
 
-## Clock RINEX and PPP
-
-Clock RINEX should always be loaded when solving precise positions.
-
-Clock RINEX either removes the need to interpolate the Clock state, which makes
-the solving process much faster, or enables it because it is highly unrecommended
-to interpolate any other product in time. 
-
-:warning: `RINEX-Cli` will prefer Clock RINEX over SP3 over broadcast navigation,
-but will always perform interpolation if need be: it is up to you to form the correct
-context by providing correct input data.
-
-Note that the best PPP results can only be achieved if [SP3 precise products](./SP3) are also combined
-to Clock RINEX, but for orbital states.
+- [Read on SP3 (other high end products)](./SP3)
+- [Perform file operations](./FOPS)
+- [Plot your dataset](./Graph-mode)
+- [Perform QC analysis](./Quality-Check)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)

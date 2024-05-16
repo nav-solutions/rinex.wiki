@@ -4,7 +4,8 @@ Knowing what your RINEX data contains will greatly help your workflow.
 
 RINEX is just one solution to represent all the information required to resolve precise positions 
 and all the possible physical applications of it. The benefit being RINEX is 100% open and thoroughly documented.  
-One problem with RINEX is that answering navigation requires to gather very different data, the result being that RINEX files vary a lot from one another.
+One problem with RINEX is that answering navigation requires to gather very different data, the result being that RINEX files vary a lot from one another.  
+Another downside is that it took many years and many version to somewhat answer the needs of PPP perfectly. Working with the latest RINEX revisions make things much easier.  
 
 No solution is perfect, that applies to the RINEX format. 
 
@@ -38,3 +39,13 @@ Like RINEX, our toolset is 100% open. That means you can access the code,
 improve it yourself and make it answer your need.
 The best thing to do before wasting too much time, is to open an Issue or a Discussion, either on Github.com or through our Discord channel: 
 see the links [in the front page](https://github.com/georust/rinex).
+
+## What's next
+
+- [Compile or Download our toolbox](./Build-the-apps)
+- [Define your workspace](./Workspace)
+- [Perform file operations](./FOPS)
+- [Plot your dataset](./Graph-mode)
+- [Perform QC analysis](./Quality-Check)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)

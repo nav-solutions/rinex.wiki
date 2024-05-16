@@ -1,7 +1,7 @@
 - [Wiki](./home)
 - RINEX Data
   - [Data Providers and Earth Data CDDIS Portal](./data-providers)
-  - [Master your data](./rinex-data)
+  - [Notes on RINEX and GNSS data](./rinex-data)
 - Getting Started
   - [Build the apps](./build-the-apps)
   - [Define your workspace](./workspace)

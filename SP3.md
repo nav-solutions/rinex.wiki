@@ -52,19 +52,19 @@ to the broadcast radio, similarly to previous example:
 
 ## SP3 for PPP
 
+:warning: SP3 is not a valid source of Clock Data for [ultimate PPP solutions](./PPP).
+
 SP3 provides the precise orbital information required for PPP.  
+We highly recommend attaching an SP3 to any NAV RINEX you provide. 
 
-We highly recommend attaching an SP3 file to any NAV RINEX file you provide,
-so the toolbox (mostly position solver) 
+Pay attention to the Geoid in which the SP3 coordinates are referenced to. 
+We currently only support WGS84 and the geoid will vary a lot from one agency to another.
 
-- the prosition solver will always output much better results:
-the toolbox and its position solver will always perform much better.
+## What's next
 
-:warning: performing PPP with SP3 but without Clock RINEX is not ideal
-and most probably not recommended. Indeed SP3 is designed for position vector interpolation,
-not time domain interpolation. If you do this:
-
-- position solving process will be slower: because you won't have the benefit
-of providing a [Clock RINEX](./Clock-RINEX)
-- results may be incorrect depending on the time domain data contained in the SP3
-file and how we interpolated them
+- [Read on Clock RINEX (other high end products)](./Clock-RINEX)
+- [Perform file operations](./FOPS)
+- [Plot your dataset](./Graph-mode)
+- [Perform QC analysis](./Quality-Check)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)
