@@ -35,6 +35,6 @@ rinex-cli \
 
 Read about other types of file operations we support
 
-- [File splitting](./file-split.md)
-- [File merging](./file-merging.md)
-- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md)
+- [File splitting](./file-split)
+- [File merging](./file-merging)
+- [RINEX(A) - RINEX(B) diff op](./RINEX-SUB)
