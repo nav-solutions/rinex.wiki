@@ -12,7 +12,15 @@ which is totally open but requires you to create an account to access it.
 We don't host solutions to download data "easily" from the Earth Data FTP.   
 Prior attempting one of these tutorials, we recommend you become familiar with this portal and learn how to access data.
 
+## IGS Network Portal
+
+The [IGS World Wide Network](https://network.igs.org/) is a high quality portal to navigate all IGS stations,
+declared reference stations and laboratories. You can easily refer to it and visualize where the data we use
+was sampled and produced from.
+
 ## Next step
 
 - [Learn how to load RINEX files](./File-Loading)
+- [Define your workspace](./Workspace)
 - [Learn more about the CRINEX compression algorithm](./Crinex)
+- [Perform other File Operations](./FOPS)
