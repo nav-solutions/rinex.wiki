@@ -1,6 +1,6 @@
 - [Wiki](./home)
 - RINEX Data
-  - [Data Providers and Earth Data CDDIS Portal](./data-providers)
+  - [Data Providers - CDDIS/NASA/IGS](./data-providers)
   - [Notes on RINEX and GNSS data](./rinex-data)
 - Getting Started
   - [Build the apps](./build-the-apps)
