@@ -35,6 +35,6 @@ rinex-cli \
 
 Read about other types of file operations we support
 
-- [Time binning](./time-binning.md)
-- [File splitting](./file-split.md)
-- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md)
+- [Time binning](./Time-binning)
+- [File splitting](./File-split)
+- [RINEX(A) - RINEX(B) diff op](./Rinex-sub)

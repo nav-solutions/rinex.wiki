@@ -44,6 +44,6 @@ rinex-cli \
 
 Read about other types of file operations we support
 
-- [Time binning](./time-binning.md)
-- [File merging](./file-merging.md)
-- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md)
+- [Time binning](./Time-binning)
+- [File merging](./File-merging)
+- [RINEX(A) - RINEX(B) diff op](./Rinex-sub)

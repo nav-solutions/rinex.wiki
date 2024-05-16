@@ -36,6 +36,6 @@ rinex-cli -f WORKSPACE/OB712480/DIFFERENCED.23O.gz -g --csv
 
 Read about other types of file operations we support
 
-- [Time binning](./time-binning.md)
-- [File merging](./file-merging.md)
-- [File splitting](./file-split.md)
+- [Time binning](./Fime-binning)
+- [File merging](./File-merging)
+- [File splitting](./File-split)
