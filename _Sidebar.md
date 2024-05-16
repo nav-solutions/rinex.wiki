@@ -45,8 +45,3 @@
   - [CGGTTS: remote clock comparison & time transfer](./CGGTTS)
     - [SPP and CGGTTS option](./SPP-CGGTTS)
     - [CPP and CGGTTS option](./CPP-CGGTTS)
-- Tutorials
-  - [ESBC00(DNK) 2020/07/06 analysis](./esbcdnk-analysis)
-  - [ESBC00(DNK) 2020/07/06 QC analysis](./esbcdnk-qc)
-  - [SPP on ESBC00(DNK) 2020/07/06)](./esbcdnk-spp)
-  - [NYA100(NOR) and NYA200(NOR) clocks comparison](./nya-cggtts)
