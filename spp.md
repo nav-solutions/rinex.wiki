@@ -1,41 +1,26 @@
 Single Point Positioning (SPP)
 ==============================
 
-SPP is the "simplest" resolution method, is it Pseudo Range (PR) code based, it will not consider carrier phase
-and will only consider a single carrier signal. SPP also relaxes the requirement on the provided data compared to PPP. 
+SPP is the "simplest" resolution method, it requires observation of Pseudo Range (PR) code on a single signal.  
+Since it does take the signal phase into account, it is roughly x100 less accurate than PPP.  
+It is the easier strategy to comply with, because it only requires a single signal.  
+Our framework will elect the best candidate within the preset criteria, and standard RINEX observation
+most of the time allows one solution per Epoch (unless you use stringent criteria).
 
-While all of this applies, it still does not mean you cannot achieve decent result with SPP, it all depends on the final accuracy you want
-to achieve and what decent means. SPP will hardly output PVT solutions below 1 meter of accuracy (so about 5 to 10ns timing accuracy).
-
-`RINEX-Cli` and `RTK-rs` are powerful enough to be able cross this barrier under specific conditions:
-
-- by tolerating longer averaging (providing say 48 hours of observations)
-- providing very high quality data and applying appropriate criteria
-
-Like any position solving strategies, SPP can be converted to [CGGTTS](./CGGTTS), for remote clock comparison.  
-In this case, the CGGTTS resolution will be limit itself to single carrier pseudo range. 
-
-## Navigation Filter
-
-Our Navigation filter ecosystem is independent from the solving strategy.  
-This allows you to set the navigation filter to Kalman while working with SPP (Single carrier PR). 
+By taking advantage of our framework, like tuning the configuration script and providing high quality data,
+you can reach very good results with this simple strategy. 
 
 ## SPP versus PPP
 
 - Single carrier method: need to gather fewer signals
 - Providing L2 or L5 observations will enable more candidates but will not improve overall performances
-- Phase observation is not required
-- No Ionosphere contribution cancellation, can only be modeled
-- Troposphere is modeled and currently impossible to add to the Kalman filter, even when Filter is set to Kalman
-- Precise products like SP3 and Clock RINEX are originally not intended to be loaded, but you can do it and it severly helps the solving process.
+- Phase observation is not required: we're most likely capable to resolve for every single Epoch.
+This means more accumulation in the navigation filter, but we also start farther from truth.
+- No Ionosphere contribution cancellation, its impact can only be modeled
+- Troposphere is modeled, but we will soon have the ability to inject it in a Kalman filter (if Navigation filter is set to Kalman), which is typically implied in PPP strategy
+- Precise products like SP3 and Clock RINEX are originally not intended to be loaded, but you can provide them and directly reach more accurate solutions
 
-## Examples
-
-### (1) Basic SPP
-
-TODO: add example of SPP without SP3 and Clock
-
-### (2) GPS metric positioning
+## Basic SPP using GPS
 
 By providing good quality data and PPP compliant format, it is possible to obtain very good results, while still
 using a code based resolution method.
@@ -51,9 +36,9 @@ rinex-cli \
     | tee logs.txt
 ```
 
-### (3) Galilao and Advanced tuning
+### Basic SPP using Galileo
 
-In this example, we switch to Kalman filter (most advanced filter), add more data quality criteria
+Working with Galileo gives directly x10 better results
 
 ```bash
 cat conf.json
@@ -70,6 +55,6 @@ rinex-cli \
 
 ## What's next
 
-- Move on to [Code Based (CPP)](./CPP) and obtain similar results without Ionosphere modeling
+- Move on to [Code Based PPP (CPP)](./CPP) and obtain similar results without Ionosphere modeling
+- Add [the CGGTTS option](./SPP-CGGTTS) to convert the previous example to CGGTTS
 - Move on to [Precise Point Positioning (PPP)](./PPP) for the best PVT solutions results
-- Learn how to resolve [CGGTTS solutions](./CGGTTS) for timing applications

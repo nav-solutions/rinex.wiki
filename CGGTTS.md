@@ -38,19 +38,9 @@ Output products
 CGGTTS track resolution will generate one or more CGGTTS files.   
 Each file contains 24h of tracking so the total number of files to be generated depends on the time frame you have loaded.
 
-Code based (SPP) CGGTTS resolution
-==================================
+Tutorials
+=========
 
-In this section, we convert code based (SPP) PVT solutions into CGGTTS.  
-Although this is the "simplest" form of CGGTTS tracks formation, by injecting high quality data into this, we can already expect very good results.
-
-```bash
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
-    -P GPS \ # focus on GPS vehicles
-    -p --spp \ # force to SPP method
-    --cggtts # request CGGTTS track formation
-```
+- [CGGTTS + SPP Strategy](./SPP-CGGTTS)
+- [CGGTTS + CPP Strategy](./CPP-CGGTTS)
+- [CGGTTS + PPP Strategy](./PPP-CGGTTS)
