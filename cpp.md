@@ -65,5 +65,4 @@ rinex-cli \
 
 ## What's next
 
-- Move on to [Precise Point Positioning (PPP)](./PPP)
-- Add [the CGGTTS option](./CPP-CGGTTS) to convert the previous example to CGGTTS
+- Add [the CGGTTS option](./CPP-CGGTTS) to convert the previous examples to CGGTTS

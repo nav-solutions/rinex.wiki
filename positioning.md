@@ -187,5 +187,3 @@ Getting started
 This strategy allows metric solutions (1m error), in best scenarios
 - [Code based Precise Point Positioning (CPP)](./CPP) - including several examples.
 This strategy reaches metric solutions (1m error) more easily, but requires a secondary signal (like L2 or L5)
-- [Precise Point Positioning (PPP)](./PPP) - including several examples.
-This strategy reaches below metric solutions but is demanding on the input data

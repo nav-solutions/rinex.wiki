@@ -48,3 +48,8 @@ rinex-cli \
     -c rinex-cli/config/rtk/gpst_spp_basic.json \
     -p --cggtts
 ```
+
+## What's next
+
+- Move on to [Code Based PPP (CPP)](./CPP)
+- Move on to [Code Based PPP + CGGTTS](./CPP-CGGTTS) and obtain similar results without Ionosphere modeling

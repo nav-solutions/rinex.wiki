@@ -57,4 +57,3 @@ rinex-cli \
 
 - Move on to [Code Based PPP (CPP)](./CPP) and obtain similar results without Ionosphere modeling
 - Add [the CGGTTS option](./SPP-CGGTTS) to convert the previous example to CGGTTS
-- Move on to [Precise Point Positioning (PPP)](./PPP) for the best PVT solutions results
