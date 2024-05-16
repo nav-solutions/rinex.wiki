@@ -57,4 +57,5 @@ This is interesting to know for atmospheric models.
 
 ## Next steps
 
-TODO
+- [Load Observation RINEX](./Observation-Identification)
+- [Graph and Visualize your data](./Graph-mode)

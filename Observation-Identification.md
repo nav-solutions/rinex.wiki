@@ -98,4 +98,4 @@ The geodetic marker means this reference station
 For more indepth identification, prior advanced operations is either
 * [generating the Quality Check report](./Quality-Check) with `-Q`, is the only option
 for thorough signal quality investigation
-* [taking advantage of our graphs](graphs.md) for data inspection and visualization
+* [taking advantage of our graphs](./Graph-Mode) for data inspection and visualization
