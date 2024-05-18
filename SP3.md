@@ -57,6 +57,10 @@ to the broadcast radio, similarly to previous example:
 SP3 provides the precise orbital information required for PPP.  
 We highly recommend attaching an SP3 to any NAV RINEX you provide. 
 
+This toolbox is smart enough to operate without Clock RINEX and use Clock information that might be present
+in SP3 files. This provides a somewhat optimal surveying scenario, which will always be less ideal
+than providing actual [Clock RINEX](./Clock-RINEX).
+
 Pay attention to the Geoid in which the SP3 coordinates are referenced to. 
 We currently only support WGS84 and the geoid will vary a lot from one agency to another.
 

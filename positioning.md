@@ -166,7 +166,10 @@ CLK and OBS RINEX in same timescale for high end solutions |
 
 This toolbox allows loading SP3 and CLK RINEX whatever the other options might be.  
 This has the benefit to allow advanced navigation options for usecase where these files are not available (BeiDou for example, or real time navigation).    
-Stacking SP3 and CLK RINEX will always improve the final solutions. 
+Stacking SP3 and CLK RINEX will always improve the final solutions.   
+
+This toolbox is smart enough to operate with SP3 and without CLK RINEX, especially if your SP3 file comes with clock models.  
+This scenario is better than the basic scenario, and not ideal compare to the complete PPP scenario.
 
 Output products
 ===============
