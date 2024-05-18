@@ -9,23 +9,24 @@ and [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) to creat
 to do so.
 
 RINEX-Cli currently only applies to 1D (single) GNSS receiver use case:
-we do not support DGNSS, SBAS and RTK. Our goal is to propose a powerful solver with up to
-so called "PPP" capabilities.
+we do not support DGNSS, SBAS and RTK (yet). Our goal is to propose a powerful solver with a correct implementation
+of the so called "PPP" algorithm.
 
-PPP has the benefit of being simple to deploy, as it requires only a single receiver
-and does not require to connect to a secondary reference (like DGNSS, SBAS or RTK station).
-On the other hand, the algorithm is very complex to implement, especially to achieve the ultimate accuracy.  
-Depending on the targetted accuracy of the solutions (metric, decimetric, centimetric..), the requirements on your input data will vary (as we will explain and demonstrate later). This disables the ability to resolve utterly precise solutions _in real time_, with PPP approach, as it requires post processed products that laboratories publish about 2 or 3 weeks afterwards.
+PPP has the benefit of being simple to deploy, in the sense it does not require two receivers nor
+a connection to a secondary reference station (like RTK).
+On the other hand, the algorithm is very complex to implement (difficult on our side), and you cannot achieve
+the best results _in real time_. That means you cannot perform centimetric geodetic surveys in the very moment.
+You have to wait for high quality files to be produced by IGS, for the time you sampled the signal, which takes 2 to 3 weeks.   
+It is incorrect to say PPP is not _real time_, it just depends on the error you tolerate on the final solution.
 
-It is not quite accurate to say PPP is not real time, in the end it all depends on the targetted accuracy. 
+Our PVT solver (`-p` option) currently applies to two use cases:  
 
-Therefore we distinguish two use cases of a PPP solver
-
-- Users who want to determine a location with reasonnable accuracy, in real time.
-It may apply to rovers (roaming use case), especially since PPP does not require a direct link
-to subsidary reference.
-- Users who want to determine a static location with very good accuracy but not in real time (_post processing_),
-without access to a secondary reference. This typically applies to Stations that will serve as Reference themselves afterwards, therefore cannot access a reference themselves. This type of usecase is called _Geodetic Survey_.
+- Users in posession of a single receiver, who want to determine their location with reasonnable accuracy, without access to a reference station
+and in real time. It may apply to rovers (roaming use case). You may hope for errors of about 1m in your final solution.
+- Geodetic Surveys: users who want to determine a static location with very good accuracy but not in real time (2 to 3 weeks after sampling).
+In the meantime (until SP3 and CLK RINEX are produced), you can only rely on degraded final solutions.
+This is typically required by reference stations that cannot access reference stations themselves, and will eventually serve as reference after
+the survey.
 
 Requirements
 ============
