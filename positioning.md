@@ -148,6 +148,26 @@ This means you can push strategies like SPP to their limit by using a huge inter
 or a Kalman filter (which is typically implied by PPP, not SPP). This framework gives you that flexibility,
 since all of these things are interdependent
 
+Input products versus Final Solution
+====================================
+
+Input Data versus surveying startegy and error in the final solution:
+
+| Input | Strategy | Final solution | Notes |
+| RINEX2| SPP      |  Hardly < 1m   | Only GPS or Glonass. Avoid, Ionosphere needs to be modeled accurately. Expect discontinuities at midnight.
+Stack IONEX file(s) for better modeling and improvements in the solution.
+Stack Meteo observations for accurate Troposphere Model. 
+Insert Troposphere Model in the filter, when filter type is set to Kalman, to improve the solution. |
+| RINEX3| SPP      |  Hardly < 1m   | GPS, Glonass, BeiDou, Galileo. Better but expect discontinuities at midnight. Same remarks |
+| RINEX4| SPP      |  Hardly < 1m    | Better, discontinuities at midnight should disappear. Same remarks. |
+| Any   | CPP      |  Target 1 m | Ionosphere model is disregarded. Use Kalman + Troposphere. Stack SP3 and CLK for high end solutions. |
+| Any   | PPP      |  Target < 1m | Ionosphere model is disregarded. Kalman + Troposphere usually intended. Stacked SP3 and CLK intended.
+CLK and OBS RINEX in same timescale for high end solutions |
+
+This toolbox allows loading SP3 and CLK RINEX whatever the other options might be.  
+This has the benefit to allow advanced navigation options for usecase where these files are not available (BeiDou for example, or real time navigation).    
+Stacking SP3 and CLK RINEX will always improve the final solutions. 
+
 Output products
 ===============
 

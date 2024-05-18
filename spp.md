@@ -20,10 +20,17 @@ This means more accumulation in the navigation filter, but we also start farther
 - Troposphere is modeled, but we will soon have the ability to inject it in a Kalman filter (if Navigation filter is set to Kalman), which is typically implied in PPP strategy
 - Precise products like SP3 and Clock RINEX are originally not intended to be loaded, but you can provide them and directly reach more accurate solutions
 
+## SPP versus CPP
+
+- Single carrier method: need to gather fewer signals
+- Ionosphere bias is modeled, less performant and not ideal.
+You should prefer working with RINEX4 files because they offer better modeling and possibly avoids a discontinuity
+when working with several RINEX files (more than 24h of data). RINEX3 is still the most common use case, and RINEX2 should be avoided.
+
 ## Basic SPP using GPS
 
-By providing good quality data and PPP compliant format, it is possible to obtain very good results, while still
-using a code based resolution method.
+It is possible to deploy the SPP strategy on a PPP compliant context, it will naturally exhbit very good results.  
+The Phase observations are always discarded, and navigation is still based on a single signal
 
 ```bash
 rinex-cli \
@@ -36,12 +43,13 @@ rinex-cli \
     | tee logs.txt
 ```
 
+In the previous example, the solutions are expressed in GPST but you can modify that in the configuration file.  
+
 ### Basic SPP using Galileo
 
-Working with Galileo gives directly x10 better results
+Galileo is about x10 more precise than GPS, when switching to this constellation,
 
 ```bash
-cat conf.json
 
 rinex-cli \
     -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
@@ -49,7 +57,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GAL \
-    -p -c conf.json \
+    -p -c rinex-cli/config/rtk/gpst_spp_basic.json \
     | tee logs.txt
 ```
 
