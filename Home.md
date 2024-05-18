@@ -36,10 +36,11 @@ We plan on developping a Graphical Interface once most of the opmodes have been 
 `RINEX-Cli` is growing as some kind of Teqc + Anubis + RTKLib combination.  
 You will find options and operations that are similar to all three applications, if you are familiar with them.  
 
-Like `Teqc` we propose a QC capability. Like `RTKLib` we have a PVT solver that is most likely easier to tweak
-and operate.
+Like `Teqc` we propose modes to investigate the data quality prior PPP resolution.   
+Like `RTKLib` we integrate a complete PVT solver that is most likely easier to tweak and operate.
 
-Our examples usually involve GPS and Galileo, but we try to provide and support other Constellations nowadays.
+Our examples involve GPS, Galileo and BeiDou (worldwide constellations), we will also try to demonstrate
+similar capabilities with QZSS and IRNSS.
 
 # Ecosystem
 
