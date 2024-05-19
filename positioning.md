@@ -8,99 +8,106 @@ RINEX-Cli combines the [RINEX core library](https://docs.rs/rinex/latest/rinex/s
 and [RTK-rs position solver](https://docs.rs/gnss-rtk/latest/gnss_rtk/) to create an efficient interface
 to do so.
 
-RINEX-Cli currently only applies to 1D (single) GNSS receiver use case:
-we do not support DGNSS, SBAS and RTK (yet). Our goal is to propose a powerful solver with a correct implementation
-of the so called "PPP" algorithm.
+RINEX-Cli can perform precise geodetic surveys and resolve the position of a single receiver.
+This is called Precise Point Positioning (PPP). Most notably:
+- SBAS vehicles are not handled properly yet, so cannot be used in `-p` opmode
+- RTK (differential positioning) is not supported yet. We resolve the position of a single receiver by itself
 
-PPP has the benefit of being simple to deploy, in the sense it does not require two receivers nor
-a connection to a secondary reference station (like RTK).
-On the other hand, the algorithm is very complex to implement (difficult on our side), and you cannot achieve
-the best results _in real time_. That means you cannot perform centimetric geodetic surveys in the very moment.
-You have to wait for high quality files to be produced by IGS, for the time you sampled the signal, which takes 2 to 3 weeks.   
-It is incorrect to say PPP is not _real time_, it just depends on the error you tolerate on the final solution.
+PPP has the benefit of being simple to deploy, in the sense it does not require to connect to a reference station
+like RTK. On the other hand, the algorithm is very complex to implement and you cannot achieve
+the best results _in real time_. That means you cannot perform centimetric geodetic surveys in the very moment you sample the signals.
+You have to wait for the post production of high quality files for that day. Agencies like NASA or IGS produce these files
+2 to 3 weeks after a given day. It is incorrect to say PPP is not _real time_, it just depends on the error you tolerate on the final solution.
 
-Our PVT solver (`-p` option) currently applies to two use cases:  
+## Use cases
 
-- Users in posession of a single receiver, who want to determine their location with reasonnable accuracy, without access to a reference station
-and in real time. It may apply to rovers (roaming use case). You may hope for errors of about 1m in your final solution.
+To summarize, our PVT solver (`-p` opmode) currently applies to two use cases:  
+
+- Users in posession of a single receiver who want to determine their location with reasonnable accuracy, without access to a reference station
+and in real time. It may apply to rovers (roaming use case, dynamic applications). You may hope for errors of about 1m in your final solution.
 - Geodetic Surveys: users who want to determine a static location with very good accuracy but not in real time (2 to 3 weeks after sampling).
-In the meantime (until SP3 and CLK RINEX are produced), you can only rely on degraded final solutions.
-This is typically required by reference stations that cannot access reference stations themselves, and will eventually serve as reference after
-the survey.
+In the meantime (until SP3 and CLK RINEX files become available), you can only rely on temporary solutions.
+Stations that want to serve as RTK reference stations need to perform a geodetic surveys themselves first, to determine their precise location
+they will later serve to the network.
 
 Requirements
 ============
 
-According to the positioning strategy, the requirements on the dataset will vary.  
-Users must comply with the requirements we will describe in the following pages for the algorithm to deploy
-properly (some cases may cause panic) or to achieve the end results (some cases will generate a log warning).
+According to the positioning strategy, the required input data vary.  
+Users must comply with the requirements to achieve the best results.  
+The application will help identify what could be improved, and will let you know if somethings wrong, through the
+[generated logs](./Logs).
+
 What remains constant is that 
 
 - At least one Observation RINEX file is required. This file provides signal observations
-and is currently how we provide this information to RINEX-Cli.
+and is currently how we provide this information to RINEX-Cli. Because it is impossible to connect a real-time
+receiver to RINEX-Cli (yet).
 
-- At least one Navigation RINEX file is required, for the day of the previous observations.
-This file provides the information about the constellation and the vehicles that were sampled 
-during the observations.
+- At least one Navigation RINEX file is required, for the day of the observation sampling.
+This file provides the information about the constellation and the vehicles that were observed during that day.
 
-As long as these two points are respected, the program will deploy.   
-RINEX-Cli totally complies with exotic use cases like
+As long as these two points are respected, the program will deploy. 
+RINEX-Cli totally complies with exotic use cases:
 
-- Partial RINEX files, like 2h of observations. But you need to understand that may require to reduce
-the interpolation order
-- Work with more than a single RINEX (ie., accumulate more than 24h of observations).
-But that has never been really tested yet (more examples to come soon).
+- Partial and truncated RINEX files (for example, 2h of observations). This will limit the quantity of Epoch we can integrate.
+The more averaging, the better the final solutions. It might also limit the interpolation order you can use
+when working with SP3/CLK RINEX.
 
-[Graph mode](./Graph-mode) or [Quality Check](./Quality-Check) mode will help in understanding
-your dataset and if they fit the PPP requirements.
+- Work with more than a single RINEX (for example, accumulate 2 or 3 days of observations).
+Although this has not been tested yet, we're planning on putting up an example where we take advantage of that to improve
+the final solution even further.
+
+Generating a few [graphs](./Graph-mode) or running the [Quality Control](./Quality-Check) might help become familiar with the dataset.
 
 ## Reference coordinates
 
-Currently, RINEX-Cli requires the definition of a reference position that we consider
-the ideal results of the position solver and we use it to compare how we perform.   
-Technically, that would be the end results of a previous Geodetic survey.   
-Very soon, we will have the ability to get rid of that, to comply with the need of real
-PPP solving, starting from scratch with no position known ahead of time.
+RINEX-Cli is capable of performing geodetic surveys where no position is known ahead of time.   
+The end goal is to determine where the antenna is located with ultimate accuracy.  
+It is possible to deploy without knowledge of the final position, ahead of time (so called, _a priori_ position).
 
-To define it, you have two options:
+RINEX files usually come with the definition of the _apriori_ position in their header.  
+If one of your files has such information, we let you know and we automatically project it onto the map.  
+We will also compare the final solution to this _apriori_ position. 
 
-- Most of the time it is defined in Observation RINEX. We have the capacity to pick it up automatically
-and we let you know in the applications log.
-- You can manually define a reference position with `--rx-geo` (for geodetic coordinates), or `--rx-ecef`
-(for ECEF WGS84 coordinates). When coordinates are defined manually, they always superceed the possible
-previous position.
+We have the option to manually define a position by the command line. Use `--rx-geo` to pass geodetic
+coordinates, or `--rx-ecef` to pass ECEF WGS84 coordinates. When using manual definition, note that it will
+superceed the possible RINEX header position.
 
-To determine whether a reference position is described in your context or not, you
-can run a couple of our analysis and read the logs, or attempt positioning with `-p`,
-if it's missing in your current context, it will cause a panic (temporary behavior).
+Summary:
+
+1. Unknown _apriori_ position: absolute solutions are resolved and projected but we have nothing to compare to
+2. Defined _apriori_ position (either manually or automatically picked up in RINEX): the solutions are compared to that "reference" point.
+
+Check the [applications log](./Logs) to determine whether a position preset is contained inside your RINEX data.
 
 Default settings
 ================
 
-This framework prefers accuracy over processing load. Although in the end (most likely thanks to Rust),
-it performs very well and it turns out the most demanding options do not increase the processing time dramatically.
+This framework prefers accuracy over processing load.   
+Therefore you might get notifications of possible improvements if you deploy without SP3 or CLK RINEX
+(so called radio navigation).
 
 Available presets
 =================
 
-Use the preset we propose in this toolbox to get started and tweak them to learn about physical aspects.   
+This repo comes with several configuration preset, stored in `rinex-cli/config/rtk`.
 
-The presets are located in `rinex-cli/config/rtk`and are formatted in JSON.  
 PPP is a complex topic which involves many aspects to reach the best performance.  
 This typically winds up in huge configuration setups that are complex to understand.  
-But the RUST JSON ecosystem is powerful enough to allow us to operate on very simplistic configuration scripts.  
+Our ecosystem is smart enough to rely on default preset for any omitted field.  
+This has the benefit of being able to perform complex tasks with simple configurations.
 
 For example, compare our preset database to a typical RTKLib configuration file, to understand what we mean by this.  
-You just need to remember that any field of the [Configuration structure]()
-that you ommit in the JSON script, will rely on its default value.  
-To understand what the default values are, and what is truly happening inside the solver, simply read the applications log.
 
-Unfortunately comments are not allowed in JSON, therefore these pages are our only interface to truly document them.
+Use the [applications logs](./Logs) to 
+- make sure the solver did deploy on the intended setup
+- understand what other parameters can be modified
 
 Timescales
 ==========
 
-This framework allows expressing the final solutions in any 
+We have the ability to express the final solutions in any 
 [supported TimeScale](https://docs.rs/hifitime/latest/hifitime/enum.TimeScale.html).
 
 This is what the `time_scale` field of the Configuration script (`-c`) does.
@@ -109,14 +116,16 @@ It is particularly useful if you are interested in expressing the results in UTC
 Constellations
 ==============
 
-The current version allows precise positioning with GPS and Galileo constellations.   
-We are actively working on unlocking BeiDou and QZSS.  
-Note that only GPS and Galileo are truly compatible with centimetric positioning,
-because high end post processed input files (SP3, CLK) only exist for such constellations.  
+We can currently operate with GPS, Galileo, BeiDou and QZSS (hypothetically, not tested yet).  
 
-Use the `-P` options to focus on desired Constellations (see the preprocessing toolbox).  
+Note that only GPS and Galileo are truly compatible with centimetric positioning, in the sense
+the post processed high quality products are available for them. 
 
-The framework allows positioning on mixed contexts, for example GPS + Gal.
+When working with BeiDou and QZSS, you are limited to deploy the toolbox without SP3 and CLK RINEX
+(navigation is solely based on radio messages).
+
+Use the [preprocessor](./Preprocessing) to select the vehicles and constellation you want to work with.  
+We can operate on crossed mixed constellations (for example Gal+BDS), but the restrictions on the input data still apply.
 
 PVT Solution Type
 =================
