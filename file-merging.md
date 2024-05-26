@@ -1,11 +1,7 @@
 File Merging
 ============
 
-`RINEXCLI` supports a `-m` flag to let you "merge" one file into another.  
-
-When merging one file, you should include the "reference" file (content to be modified) with `-f`,
-the file to merge is specified with `-m`.
-
+`RINEXCLI` supports a `-m` flag to let you "merge" several files into a single one.
 The result is generated in the Workspace.   
 
 ## Observation RINEX example
@@ -83,6 +79,11 @@ More RINEX examples will be provided in the future.
 ## SP3 files
 
 SP3 file generation [is not supported yet](https://github.com/georust/rinex)
+
+## Merging several files at once
+
+The toolbox does not support merging more than two files at once, or at least it has not been tested yet.    
+Until then, you need to work in paired groups of files.
 
 ## Filenaming conventions
 
