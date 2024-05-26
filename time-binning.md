@@ -31,6 +31,11 @@ rinex-cli \
     --tbin "4 hour"
 ```
 
+## Filenaming conventions
+
+This toolbox can operate on files that do not follow naming conventions, and can also help generate
+files that do follow conventions. [Read more on this topic, right here](./filenaming).
+
 ## Next step
 
 Read about other types of file operations we support
