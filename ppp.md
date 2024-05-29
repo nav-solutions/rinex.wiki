@@ -46,7 +46,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GPS \
-    -p -c rinex-cli/config/rtk/gpst_ppp_basic.json \
+    -p -c config/survey/ppp_kf.json \
     | tee logs.txt
 ```
 
@@ -62,7 +62,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GPS \
-    -p -c rinex-cli/config/rtk/gpst_ppp_postfit.json \
+    -p -c config/survey/ppp_kf_postfit.json \
     | tee logs.txt
 ```
 
@@ -83,7 +83,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GAL \
-    -p -c rinex-cli/config/rtk/gpst_ppp_postfit.json \
+    -p -c config/survey/gpst_ppp_postfit.json \
     | tee logs.txt
 ```
 

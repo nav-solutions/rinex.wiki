@@ -3,12 +3,13 @@ Single Point Positioning (SPP)
 
 SPP is the "simplest" resolution method, it requires observation of Pseudo Range (PR) code on a single signal.  
 Since it does take the signal phase into account, it is roughly x100 less accurate than PPP.  
-It is the easier strategy to comply with, because it only requires a single signal.  
-Our framework will elect the best candidate within the preset criteria, and standard RINEX observation
-most of the time allows one solution per Epoch (unless you use stringent criteria).
 
-By taking advantage of our framework, like tuning the configuration script and providing high quality data,
-you can reach very good results with this simple strategy. 
+It is the easiest strategy to comply with, because it only requires a single signal.  
+Our framework will elect the best candidate within the preset criteria.   
+Unless you apply stringent criteria on signal quality, every single Epoch is taken into account in the navigation process.
+
+By tuning the configuration scripts, providing high quality data on the input and long period of observations,
+we're able to obtain very good results.
 
 ## SPP versus PPP
 
@@ -39,7 +40,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GPS \
-    -p -c rinex-cli/config/rtk/gpst_spp_basic.json \
+    -p -c config/survey/spp_lsq.json \
     | tee logs.txt
 ```
 
@@ -57,7 +58,7 @@ rinex-cli \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GAL \
-    -p -c rinex-cli/config/rtk/gpst_spp_basic.json \
+    -p -c config/survey/spp_lsq.json \
     | tee logs.txt
 ```
 

@@ -91,7 +91,8 @@ Therefore you might get notifications of possible improvements if you deploy wit
 Available presets
 =================
 
-This repo comes with several configuration preset, stored in `rinex-cli/config/rtk`.
+The Georust RINEX repo comes with [several configuration presets](https://github.com/georust/rinex/blob/config).  
+We have a one set of scripts per type of application.
 
 PPP is a complex topic which involves many aspects to reach the best performance.  
 This typically winds up in huge configuration setups that are complex to understand.  

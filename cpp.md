@@ -28,38 +28,35 @@ but that is not the case as of today
 
 ## CPP on GPS
 
-Even though Ionosphere modeling is now turned off, we still obtain similar results to our best SPP examples:
+Ionosphere modeling is disregarded since it is now measured directly.  
+With fewer computations, we obtain similar results to our best SPP example:
 
 ```bash
-cat conf.json
-
 rinex-cli \
     -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
     -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GPS \
-    -p -c rinex-cli/config/rtk/gpst_cpp_basic.json \
+    -p -c config/survey/cpp_lsq.json \
     | tee logs.txt
 ```
 
-When working with GPS, pay attention that L2 or L5 is now required and not many vehicles stream them.  
-You have to be careful that they do exist, which is true in our `ESBC00DNK_R_20201` example.
+When working with CPP, make sure that L2 or L5 signal is available, otherwise we cannot obtain a solution.
 
 ## CPP on Galileo
 
-Working with Galileo gives directly x10 better results
+We use `-P Gal` to retain this constellation, navigation is therefore only based on this Constellation.
+Working with Galileo gives x10 direct improvements (higher precision codes).
 
 ```bash
-cat conf.json
-
 rinex-cli \
     -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
     -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
     -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -P GAL \
-    -p -c conf.json \
+    -p -c config/survey/survey/cpp_kf.json \
     | tee logs.txt
 ```
 

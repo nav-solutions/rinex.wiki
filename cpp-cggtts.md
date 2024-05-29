@@ -15,7 +15,7 @@ rinex-cli \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
     -P GPS \
-    -c rinex-cli/config/rtk/gpst_cpp_basic.json \
+    -c config/survey/cpp_lsq.json \
     -p --cggtts
 ```
 
@@ -29,7 +29,7 @@ rinex-cli \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
     -P Galileo \
-    -c rinex-cli/config/rtk/gpst_cpp_basic.json \
+    -c config/survey/cpp_lsq.json \
     -p --cggtts
 ```
 
@@ -45,6 +45,6 @@ rinex-cli \
     -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
     -f test_resources/SP3/GRG0MGXFIN_20201760000_01D_15M_ORB.SP3.gz \
     -P GPS,Galileo \
-    -c rinex-cli/config/rtk/gpst_cpp_basic.json \
+    -c config/survey/cpp_lsq.json \
     -p --cggtts
 ```
