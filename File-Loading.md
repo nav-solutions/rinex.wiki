@@ -93,25 +93,28 @@ Being recursive, it is most likely compatible with well organized folders.
 In this example, we overlap lazily one file 2023(DOY=254) with an entire set we downloaded from CDDIS
 
 ```bash 
-rinex-cli -i \
-  -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-  -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-  -d TODO
+TODO
 ```
 
 ## Process more than 24h of data
 
-All our post processing apps accepts any amount of files. 
+All our post processing apps accepts any amount of files.  
 This means you can load more than 24 hours of data from a given data provider or receiver.  
-There is not theoretical limitation to the amount of data you can load in a single session.
+There is not theoretical limitation to the amount of data you can load in a single session.  
+
+We have not tested or applied this possible application, we will do that once navigation based
+on 24h (one rinex set) is fully completed.
 
 ## Precise Products
 
 This ecosystems supports both Orbital precise products (SP3) and time domain (Clock RINEX)
 precise products. Loading them allows forming a PPP compliant context.
 
-:warning: precise products should never be mixed: you should always use precise products
-that were published by the same laboratory.
+When loading files, you don't have to care about their nature, simply use the previous options.
+
+:warning: _in theory_ precise products should never be mixed. You should always use precise products
+that were published by the same agency (using consistent algorithms). But that may truly apply only to the
+utmost precise applications.
 
 ## SP3: precise orbital product
 

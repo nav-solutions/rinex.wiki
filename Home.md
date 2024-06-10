@@ -1,12 +1,13 @@
 Welcome to the RINEX Wiki 👋 
 
-# Wiki serie
+# Wiki pages
 
-This is a serie of tutorials to help you get started with our applications.  
-We'll use _real world_ applications to demonstrate the capabilities of our toolkit.  
+This Wiki is a serie of tutorials to help you get started with our applications.  
+We will try to focus on _real world_ and meaningful applications. 
 
-This serie focuses on applications and not the libraries themselves: 
-if you're a developer, the online API are at your disposal.  
+We focus on the applications (at a high level) and not the libraries.  
+If you're a developer who is familiar with some of these applications, you're probably more
+interested by the official API (docrs), our contribution or developer guiderlines.
 
 If you encounter any troubles reproducing one of the examples or would like
 to participate or provide other examples, you can
@@ -25,26 +26,39 @@ to participate or provide other examples, you can
 
 ## Following content
 
-This wiki serie will explain what RINEX and GNSS data processing in general demands, we will focus
-on navigation, positioning and timing applications. We will discuss SP3 and other high end products
-that are typically required in precise and advanced applications.
+We will focus on what RINEX and more broadly, GNSS processing demands. 
+Especially how to navigate and study these datasets. We will also discuss SP3 and other high end products,
+that are typically used by the applications targetting the best accuracy.
 
-The following pages depict what our `RINEX-Cli` application is capable of.   
-It is one command line application, that is fast and easy to deploy, without any GUI as of today.  
-We plan on developping a Graphical Interface once most of the opmodes have been accomplished.
+This wiki is currently describes what our current `RINEX-Cli` (for the lack of a better name)
+is capable of. The application is command line based, we do not have a GUI yet, it will be developped 
+once most features already work. Although, it is capable of generating visual reports (as HTML pages) and is typically
+operated in conjunction of a web browser.
 
-`RINEX-Cli` is growing as some kind of Teqc + Anubis + RTKLib combination.  
-You will find options and operations that are similar to all three applications, if you are familiar with them.  
+First designed to export the RINEX library, the tool then grew to emulate Teqc. 
+Nowadays, the tools capabilities are broader than that, while not being the exact combination of all of these (too broad spectrum),
+the application regroups:
 
-Like `Teqc` we propose modes to investigate the data quality prior PPP resolution.   
-Like `RTKLib` we integrate a complete PVT solver that is most likely easier to tweak and operate.
+- like Teqc and Glab, the capacity to analyze and generate reports on GNSS datasets
+- integrates a complete position solver with features similar to RTKLib, with the possiblity
+to generate CGGTTS (special) solutions (whick RTKLib does not have)
+- like Teqc/Anubis, is oriented towards data quality verification and visualization
 
-Our examples involve GPS, Galileo and BeiDou (worldwide constellations), we will also try to demonstrate
-similar capabilities with QZSS and IRNSS.
+## Limitations
+
+The current limitation of `RINEX-Cli` is that is does not support the analysis of differential contexts (typically RTK).  
+We support SBAS vehicles and may have some exotic operations like RINEX(A) - RINEX(B), that are differential by nature, or allow
+differential positioning by nature. But complete analysis for a true differential context, made of one receiver and a secondary reference receiver,
+is currently not supported.
+
+This will no longer be true, once the position solver supports RTK, but it will require the capabilities to work with a real time receiver
+and have network communication capabilities.
+
+Other limitations specified in the Git front page, apply to this toolbox as well.
 
 # Ecosystem
 
-This toolbox would not be possible without the incredible ecosystem available to the Rust community :crab: :
+This toolbox would not be possible without the incredible ecosystem that is available to Rust nowadays:
 
 - [Hifitime](https://github.com/nyx-space/hifitime) for advanced timing
 - [Nyx Space](https://github.com/nyx-space/nyx) for navigation at the scale of the Solar system
