@@ -7,6 +7,7 @@
   - [Define your workspace](./Workspace)
   - [Logs](./logs)
   - [Load your data](./file-loading)
+  - [Command Line and application Behavior](./Behavior)
 - [Filter Designer (Preprocessor)](./Preprocessing)
   - [Data filtering](./preproc-filtering)
   - [Data subsampling (record decimation)](./preproc-decimation)
