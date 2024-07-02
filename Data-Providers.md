@@ -1,7 +1,6 @@
 # Tutorial series
 
-Note that this tutorial serie uses _open_ data that we either host in this repo, or that can you can download easily.   
-In this condition, it should be easy to reproduce any of the following examples on your side.
+Note that this tutorial serie uses _open_ data that we either host in this repo, or that can you can download easily. It should therefore be easy to reproduce our examples on your side. The RINEX repo also hosts a set of `scripts` (dedicated folder) that you can directly run and they span all topics discussed here.
 
 # Data Source
 

@@ -10,11 +10,9 @@ This tutorial serie expects to have these binaries located within your system PA
 
 ## Build workflow 🔨 
 
-If you need to build the binaries yourself, here is the typical workflow that we use on Linux 🐧 
+You may want to build the binaries yourself, either when working on exotic architectures or if you're willing to use the latest features (not released yet).
 
-We recommend using the [rustup](https://rustup.rs/) toolchain manager, which is Linux and Win64 compatible.  
-Rustup makes it particularly easy to maintain your rust environment up to date.   
-Although we garantee a Minimal Supported Rust Version, a simple _rustup update_ makes life easier.
+We recommend using the [rustup](https://rustup.rs/) toolchain manager, which is Linux and Win64 compatible. Rustup makes it particularly easy to maintain your rust environment up to date.  Although we garantee a Minimal Supported Rust Version, a simple _rustup update_ makes life easier.
 
 Start by updating your environment with
 
@@ -30,7 +28,7 @@ cd rinex
 cargo build --all-features -r
 ```
 
-It is important to build your binaries with the `--release` (`-r`) flag.
+It is important to build your binaries with the `--release,-r` flag.
 
 To summon our applications more easily, we put them into the systems `$PATH` on Linux and Mac with: 
 
@@ -38,12 +36,12 @@ To summon our applications more easily, we put them into the systems `$PATH` on 
 export PATH=${PATH}:${PWD}/target/release
 ```
 
-At this point, when we say `rinex-cli` in the tutorials to follow, the binaries we just built is expected to be called.  
+At this point, our applications like  rinex-cli` become available.
 
 Verify your setup with:
 
 ```bash
-rinex-cli -V
+rinex-cli --version
 ```
 
 All our apps accept the `-h` help menu, or will print their help menu when no flag is passed.  
@@ -51,11 +49,11 @@ Apps that have subcommand like `rinex-cli` also accept the `-h` option for in de
 
 ```bash
 rinex-cli -h  # general help
-rinex-cli -i -h # identification opmode help
+rinex-cli ppp -h # ppp subcommand help
 ```
 ## Third party applications
 
-Some examples may involve other applications (binaries) that are external to this repo. 
+Some of the following content may involve other applications, external to the RINEX repo.
 
 ### CGGTTS for Clock Comparison 🕐 
 
