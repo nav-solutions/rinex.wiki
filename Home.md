@@ -1,13 +1,10 @@
 Welcome to the RINEX Wiki 👋 
+===========================
 
-# Wiki pages
-
-This Wiki is a serie of tutorials to help you get started with our applications.  
-We will try to focus on _real world_ and meaningful applications. 
-
-We focus on the applications (at a high level) and not the libraries.  
-If you're a developer who is familiar with some of these applications, you're probably more
-interested by the official API (docrs), our contribution or developer guiderlines.
+This Wiki is a serie of tutorials to help you get started with this GNSS ecosystem.  
+These pages focus on high level applications and not the libraries themselves.  
+The officiel docrs portal remains the main entry point for developpers who need a deeper knowledge
+of existing objects and features.
 
 If you encounter any troubles reproducing one of the examples or would like
 to participate or provide other examples, you can
@@ -16,7 +13,7 @@ to participate or provide other examples, you can
 - Open a Discussion
 - Leave a message [on Discord](https://discord.gg/Fp2aape)
 
-# Relevant topics
+## Relevant topics
 
 * GNSS and Navigation 🧭 
 * Timing and Time transfer 🕙 🕐
@@ -24,37 +21,26 @@ to participate or provide other examples, you can
 * Atmosphere analysis 🌧️ 
 * Open Data 💹 
 
-## Following content
+## Content 
 
-We will focus on what RINEX and more broadly, GNSS processing demands. 
-Especially how to navigate and study these datasets. We will also discuss SP3 and other high end products,
-that are typically used by the applications targetting the best accuracy.
+We will discuss RINEX data processing and GNSS processing more broadly.   
+The main application of RINEX data being post processed navigation, it is not the only one
+and may apply to other fields like meteorological or atmospherical modeling.  
+Our main application remains precise navigation, which is a demanding task and cannot be truly
+performed with RINEX data solely (to this day).
 
-This wiki is currently describes what our current `RINEX-Cli` (for the lack of a better name)
-is capable of. The application is command line based, we do not have a GUI yet, it will be developped 
-once most features already work. Although, it is capable of generating visual reports (as HTML pages) and is typically
-operated in conjunction of a web browser.
+The main application that the RINEX repo ships is `RINEX-Cli` which is growing as some sort of
+Teqc/Glab/RTKlib combination. It can perform some of the things you can do with these software individually,
+but is not and probably never will a real combination of them either. First because that is too broad,
+secondly because our developments are driven by physical applications and not emulating existing tools.
 
-First designed to export the RINEX library, the tool then grew to emulate Teqc. 
-Nowadays, the tools capabilities are broader than that, while not being the exact combination of all of these (too broad spectrum),
-the application regroups:
-
-- like Teqc and Glab, the capacity to analyze and generate reports on GNSS datasets
-- integrates a complete position solver with features similar to RTKLib, with the possiblity
-to generate CGGTTS (special) solutions (whick RTKLib does not have)
-- like Teqc/Anubis, is oriented towards data quality verification and visualization
+Like TEQC or Glab, we have capacity to analyze and generate reports on GNSS datasets.  
+Like RTKLib we integrate a complete position solver.
 
 ## Limitations
 
-The current limitation of `RINEX-Cli` is that is does not support the analysis of differential contexts (typically RTK).  
-We support SBAS vehicles and may have some exotic operations like RINEX(A) - RINEX(B), that are differential by nature, or allow
-differential positioning by nature. But complete analysis for a true differential context, made of one receiver and a secondary reference receiver,
-is currently not supported.
-
-This will no longer be true, once the position solver supports RTK, but it will require the capabilities to work with a real time receiver
-and have network communication capabilities.
-
-Other limitations specified in the Git front page, apply to this toolbox as well.
+Our toolbox is currently focused on 1D contexts (single receiver) and does not differential processing (typically: RTK).  
+This will developped in a near future. Some other limitations may still apply, refer to the RINEX front page.
 
 # Ecosystem
 
