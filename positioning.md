@@ -1,5 +1,5 @@
-Precise Positioning (-p)
-========================
+Precise Positioning
+===================
 
 Precise positioning is one of the most important opmodes of RINEX-Cli, and it is activated with `ppp`.   
 The objective is to resolve precise Position, Velocity and Time (PVT) solutions of a single receiver.  
@@ -64,18 +64,13 @@ Default settings
 
 This framework prefers accuracy over processing load.   
 Therefore you might get notifications of possible improvements if you deploy without SP3 or CLK RINEX
-(so called radio navigation).
+(so called radio navigation). It does not mean that this is bad, it simply means better performances
+could be achieved.
 
-Available presets
-=================
+Config preset
+=============
 
-Use the `config` repo at the base of Georust RINEX as an example.  
-You will find many survey examples in our `scripts` folder.
-
-Our example scripts are mostly targetted towards high performance.  
-You can tweak them for example, by removing one or several compensation, to see how
-physical or environmental phenomena impact the solutions.
-
+Refer to the RINEX tutorials database (RINEX repo) for custom configuration examples.  
 Several navigation filters are supported, we have examples for all of them.
 
 Timescales

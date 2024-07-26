@@ -1,6 +1,8 @@
-# Tutorial series
+Tutorial series
+===============
 
-Note that this tutorial serie uses _open_ data that we either host in this repo, or that can you can download easily. It should therefore be easy to reproduce our examples on your side. The RINEX repo also hosts a set of `scripts` (dedicated folder) that you can directly run and they span all topics discussed here.
+The tutorials are hosted within the [RINEX repo](https://github.com/georust/rinex/tutorials) and
+all rely on data hosted within the repo directly, so you can directly try any of them.
 
 # Data Source
 

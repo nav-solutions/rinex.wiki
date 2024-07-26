@@ -50,7 +50,7 @@ File operations (like `tbin` or `diff`) are the only opmodes that will not gener
 a report: they aim at generating data (either RINEX or other).
 
 It is possible though, to invoke RINEX-Cli once again, on the output products
-you have just generated. Refer to our [scripts database](https://github.com/georust/scripts) for example of this kind of runs.
+you have just generated. Refer to our [tutorials database](https://github.com/georust/tutorials) for more example.
 
 Report synthesis and Workflow
 =============================
