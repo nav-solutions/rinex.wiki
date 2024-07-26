@@ -82,40 +82,12 @@ rinex-cli \
     --fp test_resources/NAV/V3/MOJN00DNK_R_20201770000_01D_MN.rnx.gz
 ```
 
-If you modify the provided context, the report regenerated, because it will most likely
-permit new analysis. In this example, we move to a partially PPP compliant context:
+When running a subsidary opmode, like ppp, that will generate a custom chapter,
+only this chapter will be generated in case a previous report has been generated.
+
+From previous example, if we requeste `ppp` opmode, only the new chapter is generated:
 
 ```bash
-rinex-cli \
-    --fp test_resources/CRNX/V3/MOJN00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    --fp test_resources/NAV/V3/MOJN00DNK_R_20201770000_01D_MN.rnx.gz \
-    --fp test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz
-```
-
-Report synthesis and other operations (like ppp)
-================================================
-
-Subsidary opmodes, like `ppp` will enhance the previous report with extra chapters.
-For example, `ppp` will generate PVT solutions that are presented in a dedicated tab.
-
-In this example, we generate a report and then request `ppp` solutions.
-`rinex-cli` will not generate the first part of the report, because it would produce
-the same results. The `ppp` solutions are generated and added to the previous report:
-
-```bash 
-# Report synthesis
-rinex-cli \
-    --fp test_resources/CRNX/V3/MOJN00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    --fp test_resources/NAV/V3/MOJN00DNK_R_20201770000_01D_MN.rnx.gz
-
-# Report is solely augmented (only ppp chapter is generated and appended)
-rinex-cli \
-    --fp test_resources/CRNX/V3/MOJN00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    --fp test_resources/NAV/V3/MOJN00DNK_R_20201770000_01D_MN.rnx.gz \
-    ppp
-
-# Modifying the context will force complete report regeneration (both chapters)
-# just like --force`
 rinex-cli \
     --fp test_resources/CRNX/V3/MOJN00DNK_R_20201770000_01D_30S_MO.crx.gz \
     --fp test_resources/NAV/V3/MOJN00DNK_R_20201770000_01D_MN.rnx.gz \
@@ -123,7 +95,7 @@ rinex-cli \
     ppp
 ```
 
-Refer to their own documentation for specific examples:
+Refer to their other opmodes for specific examples:
 
 - [Precise Point Positioning](./Positioning)
 - [CGGTTS solutions](./CGGTTS)
