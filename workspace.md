@@ -18,8 +18,7 @@ The RINEX repo is shipped with a WORKSPACE folder, and by default, this is what 
 
 ## What's next
 
-- [Perform file operations](./FOPS)
-- [Plot your dataset](./Graph-mode)
-- [Perform QC analysis](./Quality-Check)
+- [Report synthesis and analysis](./Report)
 - [Resolve PVT solutions](./Positioning)
 - [Resolve CGGTTS solutions](./CGGTTS)
+- [Perform file operations](./FOPS)

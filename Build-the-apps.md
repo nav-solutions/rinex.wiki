@@ -63,8 +63,7 @@ Some of the following tutorials require the `cggtts-cli` application to be acces
 ## What's next
 
 - [Define your workspace](./Workspace)
-- [Perform file operations](./FOPS)
-- [Plot your dataset](./Graph-mode)
-- [Perform QC analysis](./Quality-Check)
+- [Report synthesis and analysis](./Report)
 - [Resolve PVT solutions](./Positioning)
 - [Resolve CGGTTS solutions](./CGGTTS)
+- [Perform file operations](./FOPS)
