@@ -28,12 +28,15 @@ When the operand is omitted, the equality operand (`=`) is implied.
 * Equals (=)
 * Ineq (!=)
 
+## Tutorials
+
+Refer to the `tutorials/` folder, all examples use `-P` extensively, to select
+constellations or permit specific operations!
+
 ## Next step
 
-Proceed to some of our examples where we try to depict all functionalities:
-
 - [Data filtering](./preproc-filtering)
-- [Data subsampling (record decimation)](./preproc-decimation)
-- [Data smoothing](./preproc-smoothing)
-- [Hatch filter: special code filter](./preproc-hatch)
-- [Focused preprocessor for PPP compliant complex contexts](./preproc-focused)
+- [Report synthesis and analysis](./Report)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)
+- [Perform file operations](./FOPS)

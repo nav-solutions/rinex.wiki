@@ -11,7 +11,6 @@ Example: retain 08, 09, 10 from GPS :
 
 ```bash
 rinex-cli \
-    -i \
     -P "G08,G09,G10" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
@@ -20,7 +19,7 @@ Example: retain any vehicles but 08, 09, 10 from GPS :
 
 ```bash
 rinex-cli \
-    -i -P "!=G08,G09,G10" \
+    -P "!=G08,G09,G10" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
@@ -34,7 +33,7 @@ Example (1): exclude GPS vehicles below 08 (excluded)
 
 ```bash
 rinex-cli \
-    -i -P ">G08" \
+    -P ">G08" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
@@ -43,8 +42,7 @@ Example (2): retain PRN above 08 for GPS, and below 10 (included) for GAL :
 ```bash
 rinex-cli \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -P ">G08" \
-    -P "<=E10"
+    -P ">G08;<=E10"
 ```
 
 ## Constellation filters
@@ -70,7 +68,7 @@ Inequality is also supported. For example: retain everything but Glonass
 ```bash
 rinex-cli \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -P !=GLO
+    -P "!=GLO"
 ```
 
 SBAS is a special case. If you use simply "SBAS", you can retain or discard
@@ -119,7 +117,7 @@ in your context:
 
 ```bash
 rinex-cli \
-    -i -P "2020-06-25T04:00:00 UTC" \
+    -P "2020-06-25T04:00:00 UTC" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
@@ -127,7 +125,7 @@ Use the inequality operand to retain anything but that very Epoch
 
 ```bash
 rinex-cli \
-    -i -P "!=2020-06-25T04:00:00 UTC" \
+    -P "!=2020-06-25T04:00:00 UTC" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
@@ -154,54 +152,4 @@ For example, retain only phase observations on L1 and L2 with:
 rinex-cli \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
     -P L1C,l2c
-```
-
-## Navigation frames
-
-Retain specific types of navigation frames with a dedicated filter.  
-
-Here we retain Ephemeris and ION messages only
-
-```bash
-rinex-cli \
-    -i -P eph,ion \
-    --fp test_resources/NAV/V4/KMS300DNK_R_20221591000_01H_MN.rnx.gz
-```
-
-Retain Legacy NAV messages only:
-
-```bash
-rinex-cli \
-    -i -P lnav \
-    --fp test_resources/NAV/V4/KMS300DNK_R_20221591000_01H_MN.rnx.gz
-```
-
-Retain Modern NAV messages only:
-
-```bash
-rinex-cli \
-    -i -P ">lnav" \
-    --fp test_resources/NAV/V4/KMS300DNK_R_20221591000_01H_MN.rnx.gz
-```
-
-## Elevation mask
-
-Applying an elevation mask via the Preprocessor only applies such
-condition to the Broadcast ephemeris currently.
-
-Use the prefix "e" to specify an elevation mask in degrees:
-
-```bash
-rinex-cli \
-    -P "e> 10.0" \
-    --fp test_resources/NAV/V3/ESBC00DNK_R_20201770000.crx.gz
-```
-
-Define an elevation range by stacking two elevation masks
-
-```bash
-rinex-cli \
-    --fp test_resources/NAV/V3/ESBC00DNK_R_20201770000.crx.gz \
-    -P "e> 10.0" \
-    -P "e <= 45"
 ```
