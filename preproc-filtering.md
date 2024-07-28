@@ -129,14 +129,13 @@ rinex-cli \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
-## Time windowing
+## Time window
 
 Stack two Epoch filters to define a time window :
 
 ```bash
 rinex-cli \
-    -P ">2020-06-12T08:00:00 UTC" \
-    -P "<=2020-06-25T16:00:00 UTC" \
+    -P ">2020-06-12T08:00:00 UTC; <=2020-06-25T16:00:00 UTC" \
     --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
