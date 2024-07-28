@@ -101,3 +101,8 @@ Refer to their other opmodes for specific examples:
 - [CGGTTS solutions](./CGGTTS)
 - [File operations](./fops)
 
+## Tutorials
+
+Refer to the `tutorials/` folder that is shipped with the RINEX repo.  
+All scripts that are named after GNSS stations, for example `tutorials/GAL/mojndnk.sh` will
+generate a report and perform custom analysis.
