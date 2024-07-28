@@ -118,29 +118,8 @@ This scenario is better than the basic scenario, and not ideal compare to the co
 Output products
 ===============
 
-The position solver generates a dedicated HTML page that is integrated to the analysis report.  
-
-- the solutions are projected on a world map and we emphasize the filter progress
-
-<img src="https://github.com/georust/rinex/wiki/plots/esbc_map_zoom.png" width="400"/>
-
-- the position and velocity vectors are plotted
-
-<img src="https://github.com/georust/rinex/wiki/plots/velxy.png" width="600"/>
-<img src="https://github.com/georust/rinex/wiki/plots/velz.png" width="600"/>
-
-- they are also projected in 3D, which gives a rough visualization of how the solutions
-are centered around the actual position
-
-<img src="https://github.com/georust/rinex/wiki/plots/errors3d.png" width="400"/>
-
-- the receiver clock offset is presented along TDOP in a dedicated plot
-
-<img src="https://github.com/georust/rinex/wiki/plots/rxclockdt.png" width="600"/>
-
-- Dilution of precision are also presented in separate plots
-- When Phase Range are used in the navigation process, for example when mode=PPP, several 
-phase related analysis are also delivered.
+When running the `ppp` opmode, one custom chapter is appended to the report.  
+It describes the generate context and presents the  navigation solutions.
 
 Applications logs
 =================
