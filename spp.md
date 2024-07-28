@@ -28,41 +28,18 @@ This means more accumulation in the navigation filter, but we also start farther
 You should prefer working with RINEX4 files because they offer better modeling and possibly avoids a discontinuity
 when working with several RINEX files (more than 24h of data). RINEX3 is still the most common use case, and RINEX2 should be avoided.
 
-## Basic SPP using GPS
+## Tutorials
 
-It is possible to deploy the SPP strategy on a PPP compliant context, it will naturally exhbit very good results.  
-The Phase observations are always discarded, and navigation is still based on a single signal
+You can use the `tutorials/` dataset to explore SPP resolution technique.  
+For example, `tutorials/GAL/mojndnk.sh` will perform a static survey.   
+By selecting an SPP compatible configuration, you can use this navigation technique in the process.
 
-```bash
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -P GPS \
-    -p -c config/survey/spp_lsq.json \
-    | tee logs.txt
-```
+## SPP and CGGTTS
 
-In the previous example, the solutions are expressed in GPST but you can modify that in the configuration file.  
-
-### Basic SPP using Galileo
-
-Galileo is about x10 more precise than GPS, when switching to this constellation,
-
-```bash
-
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -P GAL \
-    -p -c config/survey/spp_lsq.json \
-    | tee logs.txt
-```
+You can use SPP navigation technique when solving CGGTTS solutions. 
+Refer to the `tutorials/` database once again, tweak one of the CGGTTS solutions,
+for example `tutorials/GAL/mojndnk.sh`, to its resolution process uses SPP specifically.
 
 ## What's next
 
 - Move on to [Code Based PPP (CPP)](./CPP) and obtain similar results without Ionosphere modeling
-- Add [the CGGTTS option](./SPP-CGGTTS) to convert the previous example to CGGTTS

@@ -26,40 +26,14 @@ Note that this framework supports any RINEX code, and so, allows working with an
 but that is not the case as of today
 - Hard to cross the metric barrier
 
-## CPP on GPS
+## Tutorials
 
-Ionosphere modeling is disregarded since it is now measured directly.  
-With fewer computations, we obtain similar results to our best SPP example:
+You can use the `tutorials/` dataset to explore CPP resolution technique.  
+For example, `tutorials/GAL/mojndnk.sh` will perform a static survey.   
+By selecting an CPP compatible configuration, you can use this navigation technique in the process.
 
-```bash
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -P GPS \
-    -p -c config/survey/cpp_lsq.json \
-    | tee logs.txt
-```
+## CPP and CGGTTS
 
-When working with CPP, make sure that L2 or L5 signal is available, otherwise we cannot obtain a solution.
-
-## CPP on Galileo
-
-We use `-P Gal` to retain this constellation, navigation is therefore only based on this Constellation.
-Working with Galileo gives x10 direct improvements (higher precision codes).
-
-```bash
-rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    -f test_resources/CLK/V3/GRG0MGXFIN_20201770000_01D_30S_CLK.CLK.gz \
-    -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-    -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
-    -P GAL \
-    -p -c config/survey/survey/cpp_kf.json \
-    | tee logs.txt
-```
-
-## What's next
-
-- Add [the CGGTTS option](./CPP-CGGTTS) to convert the previous examples to CGGTTS
+You can use CPP navigation technique when solving CGGTTS solutions. 
+Refer to the `tutorials/` database once again, tweak one of the CGGTTS solutions,
+for example `tutorials/GAL/mojndnk.sh`, to its resolution process uses CPP specifically.
