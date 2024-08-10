@@ -2,9 +2,13 @@ Tutorial series
 ===============
 
 The tutorials are hosted within the [RINEX repo](https://github.com/georust/rinex/tutorials) and
-all rely on data hosted within the repo directly, so you can directly try any of them.
+all rely on data hosted within the repo directly, which makes them self sustainable and you can reproduce 
+all of them locally.
 
-# Data Source
+In that sense, our RINEX repo serves as a complete set of example, almost teaching ecosystem, spanning all applications.  
+Whether the examples already exist or not is only tied to our schedule and work capacity (any contribution is valued).
+
+# Data Sources
 
 If you're not part of an organization that produces RINEX itself, you will need to retrieve such data somehow.  
 We have grown to use the [US Earth Data](https://cddis.nasa.gov/archive/gnss/products/) platform a lot, 
