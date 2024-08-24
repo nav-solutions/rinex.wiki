@@ -1,38 +1,35 @@
-QC / Analysis mode
-==================
+Data Analysis and Quality checks
+================================
 
-QC / analysis mode is the default RINEX-Cli mode.   
+Data analysis and Quality Check (QC) is the default mode.  
+`rinex-cli` will always synthesize a report.
 
-When no operation is specified, RINEX-Cli we generate the QC report on the provided context.
-RINEX-Cli will not erase a previous analysis: if the exact same command line is forwarded, 
-the analysis does not run.
-
-Like any other mode, QC and other analysis will adapt to the provided data:
+In this example, a single file is loaded and no operation is requested:
+we analyze it
 
 ```bash
 rinex-cli \
-    -f ./test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
+    --fp ./test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
-QC Analysis is requested with `qc`, but it can be omitted because we consider
-the analysis mode as the "default" mode. When specified, we simply _force_ the analysis,
-and whether the report was previously generated or not, it will be automatically generated again.
+[File Operations](./fops) are the only operations that will inhibit the synthesis of a report. Yet, it is possible to perform analysis of the data you just have generated with one of those operations.
 
-```bash
-rinex-cli \
-    -f ./test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-    qc
-```
+## Other options
 
-The generated report is a simple `index` HTML page, to comply with network architectures,
-and we use the web browser to visualize the results.
+- use `-o` to customize the report name.
+This is particularly useful when running several opmodes, checkout our tutorials
+- use `-f` to force report synthesis. This is particularly useful
+on your first iteration. Checkout our tutorials
 
-This mode is the basis of any other post processing operations.  
-When performing other operations like precise navigation, we will simply extend
-the previous report with extra pages.
+## Report customization
 
-There are a few differences people who are very familiar with `teqc` must
-take into account when using our command line interface.
+A session is defined by your input products.  
+If your input data remain constant, it is considered the same session.  
+You can then use several opmodes to generate new chapters that are appended to your report.
+
+Checkout all our GNSS survey and CGGTTS survey in the tutorial serie,
+to see how we add PVT and CGGTTS solutions to the analysis report.
+This gives `rinex-cli` to present both PVT and CGGTTS (timing oriented) solutions, yet along all other analysis method that we have.
 
 ## Similarities with `teqc`
 
