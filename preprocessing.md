@@ -24,8 +24,9 @@ rinex-cli -P Gal -P "<= 2024-08-24T10:00:00 UTC" [...]
 
 Note that description that require operands or whitespaces need to be wrapped in inverted commas.
 
-- Faulty description only results in a warning trace, it will not cause the analysis to crash. 
-The operation is just discarded and the logs will let you know
+- Faulty description only results in a warning trace, it will not cause the application to crash. 
+The operation is just discarded and the logs will let you know. -P operations will heavily impact your solutions
+and the generated reports, it is very important to check that the operations did apply like you intended: check the logs!
 
 - Currently, operations apply to the entire context. For example when you select a constellation, it will apply to every single
 input product.
