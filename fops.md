@@ -50,11 +50,37 @@ Otherwise, this tool prefers Modern (V3+) lengthy format, that contain more info
 Files that are grouped in a Batch (file serie), therefore following naming conventions, are kept as is according to previous point.  
 File Operations that generate a file serie, like [Time binning](./time-binning) will describe a Batch correctly if you either injected a file that follows standard naming conventions itself, or asked for `--standards` convention specifically.  
 
-## Next
+## Time binning
 
-Move on to each dedicated operation
+Time binning is requested with `tbin` and allows dividing an input context into a batch of files.   
+[Follow the dedicated tutorials](https://github.com/georust/rinex/tree/main/tutorials/TBIN)
 
-- [Time binning](./time-binning) forms an evenly spaced (in time) Batch of RINEX files from one RINEX file
-- [File splitting](./file-split.md) splits original file(s) into two at a specific `Epoch`
-- [File merging](./file-merging.md) combines two RINEX files into a single file. 
-- [RINEX(A) - RINEX(B) diff op](./rinex-sub.md) substracts RINEX `B` file to `A` and format the results as a RINEX file
+## File Merging
+
+File merging is requested by loading a context and adding more files after the `merge` operation.  
+[Follow the dedicated tutorials](https://github.com/georust/rinex/tree/main/tutorials/MERGE)
+
+## File Splitting
+
+File splitting is presented in [this section of the tutorials](https://github.com/georust/rinex/tree/main/tutorials/SPLIT)
+
+## DIFF
+
+`diff` is a special differential operation to perform A-B, and is usually dedicated to special clock setup
+and phase analysis. [It is documented in this part of the tutorials](https://github.com/georust/rinex/tree/main/tutorials/DIFF)
+
+## CSV Export
+
+`rinex-cli` allows conversion of input products to CSV in many ways. Note that PPP navigation may also generate PVT solutions
+in CSV. CSV is most convenient if you intend to use third party tool to post process your data.
+[It is documented in a dedicated section of the tutorial serie](https://github.com/georust/rinex/tree/main/tutorials/CSV)
+
+## File generation and synthesis
+
+`rinex-cli` allows synthesis of RINEX data but it is currently under development and many format are not supported yet.  
+For the simple reason that we are focused on data analysis and processing, rather than synthesis. 
+
+With `filegen` you can use the preprocessor to modify your data or perform several operations and request to 
+synthesize the new data and preserve the input format. 
+
+[It is documented in a dedicated section of the tutorials](https://github.com/georust/rinex/tree/main/tutorials/FILEGEN)

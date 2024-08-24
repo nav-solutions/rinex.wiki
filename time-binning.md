@@ -1,7 +1,9 @@
 Time Binning
 ============
 
-Time binning is requested with `--tbin` and allows dividing an input context into a batch of files.  
+Time binning is requested with `tbin` and allows dividing an input context into a batch of files.  
+
+Follow our 
 This operation is typically used in data production workflows.  
 Time binning, like most file operations, is intended to work a context that are made of a single file format.
 
