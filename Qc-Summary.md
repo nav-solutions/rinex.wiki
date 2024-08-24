@@ -25,3 +25,8 @@ You should also never mixed high end products and prefer products that were publ
 
 Closely tied to previous paragraph, it will explain what options to cancel environmental biases you have,
 depending on the provided input data.
+
+## What's next
+
+- [Observation RINEX analysis](./Observation-Identification)
+- [Meteo RINEX analys](./Meteo-identification)

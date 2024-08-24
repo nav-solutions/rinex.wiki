@@ -1,13 +1,11 @@
-Navigation Data Identification
-==============================
+Navigation Data
+===============
 
-RINEXCLI `-i` and related options demonstrations.  
+`rinex-cli` accepts Navigation RINEX files.  
+Loading Navigation RINEX along Observation RINEX will unlock `NAVI` compliancy.
 
-When using Navigation Data, you most likely want to know what vehicles and constellation this context will help resolve, in the scenario of PVT (Precise Position Solutions) resolution. Typically:
+When both of them are present, we also provide Orbital projections. This provides visualization of the SV attitudes during the navigation process.
 
-- for which vehicles we have BRDC ephemeris
-- the possible models that we can later use (RINEX V4)
+When both SP3 and BRDC NAV are present, the residual analysis is possible.
+Note that this also allows the Orbital projections and remove the need to provide Observation RINEX for that.
 
-```bash
-TODO
-```
