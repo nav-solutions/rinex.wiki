@@ -87,6 +87,35 @@ Recursive loader
 
 `-d` is most convenient when loading many files.
 
+Input / Output and Behavior
+===========================
+
+`rinex-cli` follows a few simple yet fundamental points:
+
+1. the application will not deploy without at least 1 input product, whatever its kind
+2. it will always synthesize a report, except when running a File Operation: because they generate data instead
+3. Opmodes are exclusive: you can only perform one operation per run. To differentiate opmodes from other command line options,
+opmodes are the only options that do not require a `--hyphen`, for example: `ppp` or `diff` are one of those
+4. Command line orders never matter but:
+  - we recommend passing the `-P` Filter Designer first
+  - options that apply to the opmode need to be passed _after_ said opmode. For example, this is a basic `ppp` run:
+
+```bash
+rinex-cli --fp /tmp/obs.txt --fp /tmp/nav.txt ppp
+``` 
+
+If you want to apply a custom PPP setup with `-c` you need to define it _after_ `ppp`
+
+```bash
+rinex-cli --fp /tmp/obs.txt --fp /tmp/nav.txt ppp -c /tmp/preset.json
+``` 
+
+Otherwise, this is either invalid or is not the `-c` option that you intend:
+
+```bash
+rinex-cli --fp /tmp/obs.txt --fp /tmp/nav.txt -c /tmp/preset.json ppp 
+``` 
+
 ## What's next
 
 - [Define your workspace](./Workspace)
