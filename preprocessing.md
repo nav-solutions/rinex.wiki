@@ -1,37 +1,67 @@
 Preprocessing toolkit
 =====================
 
-A preprocessing interface was developed and is summoned with `-P`.  
+`rinex-cli` integrates a Filter designer (or _Preprocessor_) that you can invoke with `-P`.  
+It is very similar to `glab` (ESA toolkit).
 
-`-P` is a true filter designer, in the sense that this single argument, allows designing complex operations. You can stack as many operations as you want, they will be implemented in according to the declaration order.
-
-Taking advantage of the preprocessor becomes very important to make the most of the following analysis. For example, record decimation or time reframing is how you can focus on a specific time frame to analyze. Applying an elevation mask is one of the typical operations we use to focus on quality data, for example in PPP.
-
-The syntax of the preprocessor was designed somewhat follow `gLab`.
+`-P` is very important, it allows focusing (_pruning_) the dataset prior running an operation.  For example,
+this is how we select candidate vehicles to the navigation process or Constellation systems to work with. 
+Applying efficient `-P` options will also improve your solutions, for example if you get rid of less performant constellations, signals
+or vehicles.
 
 ## Behavior
 
-- Any amount of `-P` operations is permitted
-- Faulty description only results in a warning trace, it will not cause the
-analysis to cancel
-- By default operations apply to the whole context
-- You can focus operations on a specific file formats by using a prefix.
-The typical example is `obs:` to specify this operation should only apply to GNSS observations.
+To describe several preprocessing operation, you can either
+  - invoke `-P` as many times as you need
+  - or use the `;` separator, in a single `-P`
 
-In most operations, the preprocessor supports one of the following operands.
-When the operand is omitted, the equality operand (`=`) is implied.
+For example, these are two valid methods to reduce a time frame of Galileo vehicles:
 
-* Lower Than (<) 
-* Lower Than or Equals (<=) 
-* Greater Than (>)
-* Greater Than or Equals (>=)
-* Equals (=)
-* Ineq (!=)
+```bash
+rinex-cli -P "Gal;<= 2024-08-24T10:00:00 UTC" [...]
+rinex-cli -P Gal -P "<= 2024-08-24T10:00:00 UTC" [...]
+```
+
+Note that description that require operands or whitespaces need to be wrapped in inverted commas.
+
+- Faulty description only results in a warning trace, it will not cause the analysis to crash. 
+The operation is just discarded and the logs will let you know
+
+- Currently, operations apply to the entire context. For example when you select a constellation, it will apply to every single
+input product.
+
+## Operands
+
+Most filter operation support an Operand. When it is omitted, the Equality operand (`=`) is implied.
+
+* `<` Lower Than 
+* `<=` Lower Than or Equals 
+* `>` Greater Than
+* `>=` Greater Than or Equals
+* `=` Equality
+* `!=` Inequality
+
+## Case sensitivity
+
+The filter design is case insensitive and is very flexible in your operation description. For example,
+these are all valid `Galileo` selection methods:
+
+- `-P Gal`
+- `-P gal`
+- `-P galileo`
+
+## Whitespace tolerance
+
+The filter designer is very tolerant to whitespaces. We tolerate missing whitespace between Operands and Operations:
+
+```bash
+rinex-cli -P "Gal;<2024-08-24T10:00:00 UTC" [...]
+```
 
 ## Tutorials
 
-Refer to the `tutorials/` folder, all examples use `-P` extensively, to select
-constellations or permit specific operations!
+Refer to the `tutorials/` folder for example of applications. All our demos use the filter designer extensively.  
+Do not hesitate to customize the examples as you will, for example to focus the timeframe or select different constellations and signals!
 
 ## Next step
 
