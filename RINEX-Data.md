@@ -1,13 +1,14 @@
 # Master your data
 
-Knowing what your RINEX data contains will greatly help your workflow.  
+Knowing what your RINEX files contain will facilitate the workflow.
 
-RINEX is just one solution to represent all the information required to resolve precise positions 
-and all the possible physical applications of it. The benefit being RINEX is 100% open and thoroughly documented.  
-One problem with RINEX is that answering navigation requires to gather very different data, the result being that RINEX files vary a lot from one another.  
-Another downside is that it took many years and many version to somewhat answer the needs of PPP perfectly. Working with the latest RINEX revisions make things much easier.  
+RINEX is one solution to represent all information required to resolve precise positions or any GNSS application.   
+One advantage of RINEX is that it is 100% open and thoroughly documented.  
+One disadvantage being that precise navigation requires many information, a single RINEX is not enough for that.
+Also GNSS applications span is too broad and several RINEX subformat exist: they all serve different purposes.  
 
-No solution is perfect, that applies to the RINEX format. 
+It also took many years to RINEX to answer the need of precise navigations and modern constellations appeared as well.  
+In any case, working with modern revision is highly recommended.
 
 ## Gathering datasets
 
@@ -29,7 +30,7 @@ Also the next best "solution" will most likely differ a lot for the next day. Th
 Newer RINEX revisions like NAV V4 are trying to bring a solution to that.  
 Note that our tools support the latest RINEX revisions.  
 Also note that our file interface will let you gather more than 24 hour of data, because you can
-combine as many files as you need.
+combine as many files as you need. Checkout the [dedicated part of our tutorials](https://github.com/georust/rinex/tree/main/tutorials/48H).
 
 # Contribute & help us improve our tools
 

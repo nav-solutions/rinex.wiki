@@ -1,20 +1,22 @@
 File Loading interface
 ======================
 
-`RINEX-Cli` supports both simplistic and advanced operations.   
-A single RINEX does not allow advanced operations like post processed navigation.  
-You need to load at least two of them. The application allows loading all RINEX formats
-and SP3 files as well, for advanced operations.
+`RINEX-Cli` supports both simple and advanced operations.   
+
+A single RINEX does not allow advanced operations like post processed navigation, so several options
+were introduced to `rinex-cli` to fulfill this requirement. Precise navigation requires other input products
+like SP3 files, therefore `rinex-cli` accepts more than RINEX input products as well.
 
 ## Command line interface
 
-Use `-f` to load a single file. You can load as many as you need.  
-Use `-d` to load a parse a directory. By default, we tolerate a maximal depth of 5.
-If that is not enough, you can increase that with `--depth`. You can parse as many directories as you need.
+- Use `--fp` to load a single file. You can load as many as you need. 
+- Use `-d` to load one directory recursively. By default, we tolerate a maximal depth of 5.
+If that is not enough, you can increase that with `--depth`, which will apply to all `-d` instances.
+Once again, you can load as many directories as you need.
 
 ## File naming conventions
 
-Our tools do not care for filenames conventions. They can process files
+Our tools do not care about filenames conventions. They can process files
 that do not follow standard naming conventions. 
 
 When generating output, our tool will generate files that do follow naming conventions.
@@ -27,31 +29,30 @@ That's simply because some information are only described by the filename itself
 
 ## File compression
 
-CRINEX (Compressed OBS RINEX) are supported natively.  
-Gzip compressed files are supported natively but their names must be terminated by `.gz`.  
-Z compressed files are not supported. They must be manually decompressed first.
+- CRINEX (Compressed OBS RINEX) Files are supported natively.  
+- Gzip compressed files are supported natively but their names must be terminated by `.gz`.  
+- :warning: Z compressed files are not supported. They must be manually decompressed first.
 
 ## Observation RINEX special mention :warning:
 
-`RINEX-Cli` does not support RTK nor differential processing entirely.  
-You are restricted to loading Observations that come from the same receiver.
-Otherwise, the results you will get will be incorrect. 
+`rinex-cli` is not 100% RTK or differential navigation oriented yet.  
+We do have differential operations like `diff` but it is very specific.  
+The navigation solver is about to unlock RTK navigation, so you will see new interfaces appear
+but it is not yet fully completed.
 
-We recommend either loading your Observation RINEX individually (`-f`) or
-sort them in dedicated folders (`-d OBS/2024`)
+When working on single (1D) operations, like pure PPP navigation or RINEX context analysis,
+your RINEX Observations must come from a unique single receiver. Otherwise, your context is not valid.
 
 ## Context compliancy
 
-When unsure what your input data allows to do, simply use the [QC Summary Report]()
-to double check what you can do or not. 
+You can use our [Summary Report](./Qc-Summary) to understand what your context may and may not allow.
 
 ## Process more than 24h of data
 
 Our tools adapt to the input data and are not limited to one RINEX of one kind.  
 You can load 48h of RINEX observations for example. 
-You can navigate for more than 24h and there is not theoretical limitation.
-
-Our application is not tested yet for more than 24h timeframes - this will come soon.
+You can navigate for more than 24h without theoretical limitation.
+[Checkout this part of our tutorials](https://github.com/georust/rinex/tree/main/tutorials/48H).
 
 ## Precise Products
 
@@ -64,20 +65,21 @@ that were published by the same agency. But that may only truly apply to applica
 Loading single files
 ====================
 
-Use `-f` to load your dataset, one file at a time:
+Use `--fp` to load your dataset, one file at a time. `--fp` does not have a shortened version,
+for the reason that it is already quite short, and `-f` [has a total different meaning](./Report).
 
 ```bash 
 rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
+    --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz
 ```
 
 Form a PPP compliant context with 3 files:
 
 ```bash 
 rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
-  -f test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
-  -f test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz \
+  --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
+  --fp test_resources/NAV/V3/ESBC00DNK_R_20201770000_01D_MN.rnx.gz \
+  --fp test_resources/SP3/GRG0MGXFIN_20201770000_01D_15M_ORB.SP3.gz
 ```
 
 Recursive loader
@@ -85,6 +87,10 @@ Recursive loader
 
 `-d` is most convenient when loading many files.
 
-```bash 
-TODO: example
-```
+## What's next
+
+- [Define your workspace](./Workspace)
+- [Report synthesis and analysis](./Report)
+- [Resolve PVT solutions](./Positioning)
+- [Resolve CGGTTS solutions](./CGGTTS)
+- [Perform file operations](./FOPS)
