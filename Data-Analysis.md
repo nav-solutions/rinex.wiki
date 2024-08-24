@@ -59,7 +59,3 @@ all signals in theory and you should be able to analyze your observations.
 ## Next step
 
 * [QC Summary report](./QC-Summary) 
-* [RINEX QC/Analysis](./RINEX-QC) 
-* [SP3 QC/Analysis](./RINEX-QC) 
-* [Extending QC reports with navigation / ppp](./RINEX-QC-PPP)
-* [Extending QC reports with cggtts solutions](./RINEX-QC-CGGTTS)
