@@ -103,6 +103,5 @@ Refer to their other opmodes for specific examples:
 
 ## Tutorials
 
-Refer to the `tutorials/` folder that is shipped with the RINEX repo.  
-All scripts that are named after GNSS stations, for example `tutorials/GAL/mojndnk.sh` will
-generate a report and perform custom analysis.
+Use the [tutorials](https://github.com/georust/rinex/tree/main/tutorials) shipped with this repo to get you started quickly.  
+They span all opmodes and applications.
