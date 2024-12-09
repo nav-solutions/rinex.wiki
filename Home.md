@@ -3,44 +3,47 @@ Welcome
 
 and thank you for diving into our RINEX and GNSS toolkit 👋 
 
-This is a serie of tutorials to help you get started with our applications.  
-The following examples are not focused on actual code and libraries themselves.
-If you are a developer, the online API (doc.rs) is here for you.
+This Wiki presents the git repo and explores our tutorials.  
+It is not focused on the API and the libraries themselves. If you are developper, you're will also have
+too look into the online API (`docsrs`)
 
-If you're experiencing troubles, have any questions, and want to give feedback,
-you can
+If you're experiencing troubles or want to give feedback, you can
 
 - Open [a new Issue on Github.com](https://github.com/georust/rinex/issues)
-- Open a Discussion
+- Open a [Discussion on Github.com](https://github.com/georust/rinex/discussions)
 - Leave a message [on Discord](https://discord.gg/Fp2aape)
 
 ## Relevant topics
 
 * GNSS and Navigation 🧭 
+  - how to resolve PVT solutions from RINEX and using this toolkit
 * Timing and Time transfer 🕙 🕐
+  - how to resolve Timing solutions and compare remote clocks using this repo
 * Radio communications 📡
+  - GNSS signals applications
 * Atmosphere analysis 🌧️ 
+  - GNSS signal post processing, IONEX and Observation RINEX applications
 * Open Data 💹 
+  - this repo is fully open source
+  - all our examples use open data available to the general public
+  - our test data is hosted within the repo, it is self sustained
 
-## Content 
+## Notes on RINEX-Cli 
 
-We will discuss RINEX data processing and GNSS processing more broadly.   
-The main application of RINEX data being post processed navigation, it is not the only one
-and may apply to other fields like meteorological or atmospherical modeling.  
+Our main application is `rinex-cli` and is delivered within this repo by Cargo.  
+It is a command line application. We don't have a GUI yet, our roadmap is to conclude navigation post processing
+and RTK before GUI developments. 
 
-The main application these days is `RINEX-Cli`, it is a command line application which is fast
-and easy to deploy. It does not come with a GUI, our current strategy is to develop Graphical interfaces later
-(once most opmodes are stabilized).
+`RINEX-Cli` generates either new products and / or a geodetic report.  
+The report is rendered in `HTML`. Its content depends on your input products and the requested operations.
+This application is kind of like a combination of ANUBIS, RTKLib and TEQC:
 
-`RINEX-Cli` is growing as a combination of Teqc, Anubis and RTKlib. Due to these
-demanding tasks, it can therefore accept or generate more than RINEX data.
-Like any solutions, it is not perfect and does not aim at replacing these tools either.
+- because it integrates a complete position solver
+- it can perform some of the `Teqc` operations
+- it can synthesize a report
 
-You will find options or operations that look familiar if you know these software.
-- like `teqc` and `anubis`, we propose modes to investigate and analyze datasets
-- we propose an efficient filter designer that looks like the `glab` command line
-- like `rtklib` we can resolve PPP solutions. Our approach is most likely easier to deploy
-(fewer configuration setup) without performance compromise. Unlike `rtklib` we do not support RTK processing as of today.
+Although this is only a partial compatiblity, for the simple reasons that these tools are very broad.  
+Also, it is not an objective to replace these tools.
 
 This toolbox would not be possible without the incredible ecosystem available to the Rust community:
 
