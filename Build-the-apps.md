@@ -51,14 +51,6 @@ Apps that have subcommand like `rinex-cli` also accept the `-h` option for in de
 rinex-cli -h  # general help
 rinex-cli ppp -h # ppp subcommand help
 ```
-## Third party applications
-
-Some of the following content may involve other applications, external to the RINEX repo.
-
-### CGGTTS for Clock Comparison 🕐 
-
-The [CGGTTS tools](https://github.com/gwbres/cggtts) are developed and maintained by Guillaume W. Bres and hosted on Github.  
-Some of the following tutorials require the `cggtts-cli` application to be accessible within the `$PATH`: follow the previous process and apply it to that repository. 
 
 ## What's next
 
