@@ -38,7 +38,7 @@ In this example, the 30s sampling period is reduced to 1 min:
 
 ```bash
 ./target/release/rinex-cli \
-    -f test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
+    --fp test_resources/CRNX/V3/ESBC00DNK_R_20201770000_01D_30S_MO.crx.gz \
     -P decim:2 \
     --filegen
 ```
