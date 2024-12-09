@@ -55,6 +55,7 @@ rinex-cli ppp -h # ppp subcommand help
 ## What's next
 
 - [Define your workspace](./Workspace)
+- [Learn how to load input products](./File-Loading)
 - [Report synthesis and analysis](./Report)
 - [Resolve PVT solutions](./Positioning)
 - [Resolve CGGTTS solutions](./CGGTTS)
