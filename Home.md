@@ -1,25 +1,31 @@
 RINEx Wiki pages
 ================
 
-The GeoRust RINEx toolbox is a broad space of tools, mostly related to
-RINEx and SP3 files post processing. To reach out to the team, you can
+The GeoRust RINEx workspace is a broad set of tools, mostly related to
+RINEx and SP3 files post processing. 
+
+The following pages are an introduction to our toolbox. It teaches
+the basics to get started. After reading this introduction, you should
+dive into our
+[Tutorials serie](https://github.com/georust/rinex/tree/main/tutorials) for
+detailed examples.
+
+We'll stay focused at the applications level, not the libraries themselves.
+If you are a developper and want to join the effort:
+
+- We recommend you become familiar with the toolbox and the opmodes you
+are interested in.
+- Each library comes with its own `README` that will explain some of the inner workings
+and help get started.
+- The `docsrs` (official) API is the main documentation portal.
+- We introduced a `Developper` section in the Tutorials as well to summarize
+all of this and point out key elements.
+
+To reach out to the team, you can
 
 - Open [a new Issue on Github.com](https://github.com/georust/rinex/issues)
 - Open a [Discussion on Github.com](https://github.com/georust/rinex/discussions)
 - Leave a message [on Discord](https://discord.gg/Fp2aape)
-
-The following pages are an introduction to our toolbox, it mostly
-teaches what it can do and what it cannot do. After reading
-this introduction, you will have to move on to our 
-[Tutorials](https://github.com/georust/rinex/tree/main/tutorials) for
-detailed examples.
-
-This wiki and the tutorials serie focus on the applications and not the libraries themselves.
-If you are a developper, after being confident using the toolbox, you can look at
-
-- The README in each libraries, that explain some of the inner workings
-- The `docsrs` (official) API
-- The `Developper` section of the Tutorials
 
 ## Open Data 💹 
 
@@ -105,9 +111,4 @@ This toolbox would not be possible without the incredible ecosystem available to
 
 # Getting started
 
-- [Download or build the toolbox](./Build-the-apps)
-- [Load GNSS data into the toolbox](./File-Loading)
-- [Analysis report synthesis](./Report)
-- [Evaluate the Quality of your data](Quality-Check)
-- [Resolve Precise PVT solutions](./Positioning)
-- [Resolve CGGTTS solutions (remote clock comparison)](./CGGTTS)
+Now get started using our tools by [Reading this page](./Getting-started)
